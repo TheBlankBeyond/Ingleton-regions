@@ -1,0 +1,2356 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array}
+\usepackage[margin=1in]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Information Tradeoffs and Stabilization in Ingleton Regions},
+ pdfauthor={The Blank Beyond},pdfcreator={LaTeX},pdfsubject={Information theory and entropy regions},pdfkeywords={Ingleton regions, entropy, mutual information, stabilization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\title{Sharp Information Tradeoffs and Stabilization in Ingleton Regions}
+\author{The Blank Beyond}
+\subjclass[2020]{94A17, 94A15}
+\keywords{Ingleton regions, conditional entropy, mutual information, stabilization, rare sources}
+\begin{document}
+\begin{abstract}
+We study the minimum mutual information between two experiments at
+prescribed conditional entropies of a common source. For a fair bit we
+determine the entire closed one-copy lower envelope, proving the formula
+in Conjecture 2 of Csirmaz and Csirmaz. Binary outputs suffice at every
+entropy pair. We classify all finite optimizers in the interior positive
+branch and show that informative pairs in the strict zero plateau
+require five joint atoms. For every nonconstant finite source paired
+with a bijective image, normalized independent blocks strictly enlarge
+the one-copy region. The one-copy contact with the efficient independent
+segment is a finite set described by complementary graph entropies.
+Among binary priors, the true midpoint cost is uniquely largest at
+fairness, both in nats and as a fraction of the source entropy. For
+rare-state probability \(p\) and entropy split \(\theta,1-\theta\), the
+cost divided by \(p\) converges uniformly to \(\min\{h(\theta),1/e\}\),
+with additive error \(O((\log L)/\sqrt L)\), whose order is not claimed to be sharp, for \(L=\log(1/p)\). We
+characterize the limiting rare-state posterior exponents of first-order
+optimal experiments in both regimes and at their transition points.
+\end{abstract}
+\maketitle
+
+\section{The fair-bit envelope}\label{the-fair-bit-envelope}
+
+With a fixed source, the two observers may choose arbitrary joint
+experiments. Fixing their individual information gains poses a sharp
+question about the dependence those experiments must share. The law of
+the source matters. At fairness, two ordered families of finite tables
+capture all possible positive minima, and a second-variation argument
+rules out every nonbinary candidate. For general finite sources, the
+same entropy coordinates distinguish a finite set of efficient
+independent one-copy splits from a full segment available by block
+normalization. Varying a binary prior then leads to two different
+questions: which prior makes the midpoint most costly, and how rapidly
+the cost vanishes when one state becomes rare?
+
+Let \(A\) be fair on \(\{0,1\}\) and \(B=1-A\). The coordinates of
+Section~7 of Csirmaz and Csirmaz \cite{cc} are \(x=I(A;B|C)=H(A|C)\),
+\(y=I(A;B|D)=H(A|D)\), and \(z=I(C;D)\). Take the closure of the triples
+over finite auxiliaries. All logarithms are natural, \(r=\log 2\), and
+\(h(s)=-s\log s-(1-s)\log(1-s)\) with \(0\log0=0\). Write \(H\) for the
+entropy of a probability vector.
+
+\begin{theorem}[Lower envelope in Conjecture 2]\label{theorem:envelope}
+For any
+\((x,y)\in[0,r]^2\), set \[
+ f(b)=b\,h(1/(2b)),\qquad \beta=f^{-1}(x),\quad \alpha=f^{-1}(y),
+ \qquad b\in[1/2,1].
+\] The map \(f\) is continuous with \(f(1/2)=0,f(1)=r\) and derivative
+\(-\log(1-1/(2b))>0\) in the interior. The least \(z\) in the closed
+one-copy region is \[
+ \mathcal I(x,y)=
+ \begin{cases}
+ h(\beta)+h(\alpha)-H(3/2-\alpha-\beta,\ \alpha-1/2,\ \beta-1/2,\ 1/2),
+       &\alpha\beta\le1/2,\\
+ 0,    &\alpha\beta>1/2 .
+ \end{cases}
+\] Every minimum is attained with two binary auxiliaries, allowing a
+constant output. At interior positive-branch targets every finite
+minimizer is the indicated four-cell law up to exchanging the two state
+names, renaming outputs, and independently refining the local output
+symbols. At strict zero-plateau targets with both observers informative,
+the minimum number of positive atoms of \((A,C,D)\) is five.
+\end{theorem}
+
+\textbf{Witness.} Set \(s=\max(1/2,\alpha\beta)\) and give \((C,D)\) the
+table with masses \[
+ (1-\alpha-\beta+s,\ \alpha-s,\ \beta-s,\ s)
+\] in order \(00,01,10,11\). Put all the mass of \(A=1\), namely
+\(1/2\), in the last cell. Its possible remaining mass \(s-1/2\) has
+\(A=0\). Both marginals are as prescribed and \(A=1\) implies \(C=D=1\).
+Thus the conditional entropies are \(f(\beta),f(\alpha)\). For
+\(\alpha\beta\le1/2\) the table is valid because
+\((1-\alpha)(1-\beta)\ge0\) gives
+\(\alpha+\beta\le1+\alpha\beta\le3/2\). For \(\alpha\beta\ge1/2\) it is
+the product table. At equality the two formulas agree. This construction
+gives the upper bound on the entire square, including all edges.
+
+The authors state both a formula and a four-atom attainment assertion.
+Their derivation obtains the strict zero plateau by coordinatewise
+monotonicity from the independence frontier. Theorem~\ref{theorem:envelope} proves their
+formula on the full square. At most four joint atoms suffice on its
+positive surface and independence frontier. In the interior of the
+strict plateau the exact support requirement differs, as proved in
+Section~\ref{completion-extremizers-and-atom-counts}.
+
+The lower bound has two parts. On the independence face we use the
+conjugate-posterior rearrangement familiar from private information
+design \cite{hst} and optimize its Shannon coordinates. At a positive
+minimum, fixed-observer optimization turns both experiments into ordered
+deterministic tables. We lift the cell-mass Hessian to a function of
+marginal masses and posterior levels and compute its index from the
+curvature of a polygonal arc. A fair-prior reflection supplies an extra
+direction on the smallest nonbinary rectangle. This proof of the
+envelope is analytical throughout.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.78\textwidth,keepaspectratio]{figures/fair-envelope.pdf}
+\caption{The fair-bit lower envelope. Contours give the minimum mutual
+information in nats. The dark curve is the independence frontier; both
+entropy axes are divided by \(\ln 2\).}
+\end{figure}
+
+\section{The independence face}\label{the-independence-face}
+
+Use the fair-bit coordinates and the function \(f\) of Section~\ref{the-fair-bit-envelope}. Put
+\(g(t)=h(t)/t\) for \(0<t\le 1\). The function \(g\) is strictly
+decreasing, and \[
+2 f(\alpha)=g\!\left(\frac{1}{2\alpha}\right).
+\] Define \(q_x=g^{-1}(2x)=1/(2f^{-1}(x))\) and \(q_y=g^{-1}(2y)\).
+
+\begin{proposition}[Independence criterion]\label{proposition:independence}
+The lower envelope is
+zero exactly when \(q_xq_y\le 1/2\), equivalently
+\(f^{-1}(x)f^{-1}(y)\ge 1/2\). On the boundary \(q_xq_y=1/2\), binary
+independent auxiliaries and a rectangular event attain equality.
+\end{proposition}
+
+The ordered-row reduction below is the conjugate-posterior construction
+in \cite{hst}. The remaining optimization fixes the Shannon entropy of the
+first experiment.
+
+To see attainability, let \(\Pr(C=1)=\beta\) and \(\Pr(D=1)=\alpha\),
+with \(C,D\) independent and \(\alpha\beta=1/2\). Take
+\(A=\boldsymbol{1}_{\{C=D=1\}}\). Then \(x=f(\beta)\) and
+\(y=f(\alpha)\). For any point \(q_xq_y<1/2\), there exists an equality
+point with both entropies at most the desired ones. Independent erasures
+of the two auxiliaries can increase their conditional entropies to the
+desired values while preserving their independence. It remains to prove
+necessity.
+
+\subsection{Independent auxiliaries reduce to ordered
+rows}\label{independent-auxiliaries-reduce-to-ordered-rows}
+
+Suppose \(C,D\) are independent. Represent them as functions of
+independent uniform variables \(U,V\) on \([0,1]\), and define
+\(w(u,v)=\Pr(A=1\mid C=C(u),D=D(v))\). This representation applies
+directly to real-valued or finite auxiliaries, and in general one can
+first replace them by their real-valued posteriors. The original row
+means are \(T(u)=\int_0^1 w(u,v)\,dv\). Replace each row by the
+indicator of \([0,T(u)]\). This keeps \(x\) and \(\mathbb E T=1/2\)
+fixed. The new column means, \(S(v)=\Pr(T>v)\), are decreasing. The
+original column means have integral over any measurable set of measure
+\(a\) at most \[
+\int_0^1 \min(T(u),a)\,du=\int_0^a S(v)\,dv.
+\] Since the two column-mean functions have the same total integral, the
+new column means majorize the original ones. Concavity of \(h\) shows
+that this replacement can only decrease \(y\).
+
+The new coordinates depend on the law \(\mu\) of \(T\) alone: \[
+x=\int h(t)\,d\mu(t),\qquad y=\int_0^1 h\big(\mu((v,1])\big)\,dv.
+\] Holding \(x\) and the mean of \(T\) fixed, minimize \(y\) over
+\(\mu\). This is a minimization of a concave continuous functional on a
+compact convex set of probability measures on \([0,1]\). Continuity
+follows from weak convergence at all continuity points of the limiting
+tail function and dominated convergence. A minimum occurs at an extreme
+point by the Bauer maximum principle applied to the negative functional.
+Such an extreme point has at most three atoms. Indeed, four disjoint
+sets of positive measure permit a nonzero bounded signed perturbation
+that is constant relative to \(\mu\) on each of the four sets and has
+zero total mass, zero first moment, and zero entropy moment.
+Sufficiently small perturbations of both signs then contradict
+extremality.
+
+If three atoms are needed, hold their probabilities fixed and vary their
+ordered locations in \([0,1]\). Both the mean and \(y\) are affine in
+the locations because each interval between consecutive atom locations
+has a constant column mean. Minimize \(x\) with the mean and \(y\)
+fixed. Its concavity allows a vertex of the resulting polytope. If the
+three locations are distinct at that vertex, then at least one of them
+is an endpoint, since two affine equations cannot determine a vertex in
+the interior of the three-dimensional ordered-location polytope. If both
+endpoints occur, transposing rows and columns gives only two row means.
+If exactly one endpoint occurs, complement \(A\) and reverse the column
+order as needed so that the endpoint is 0. The remaining case has row
+means \(0,a,b\) with \(0<a<b<1\), and column means \(0,v,u\) with
+\(0<v<u<1\). The reductions decrease one or both of \(x,y\) and
+therefore can only increase \(q_xq_y\).
+
+\subsection{Two row means}\label{two-row-means}
+
+Suppose the two row means are \(1/2-pd\) and \(1/2+(1-p)d\), with
+probabilities \(1-p\) and \(p\), respectively. By complementation and
+reordering we may assume \(p\le 1/2\). In the ordered diagram,
+\(y=d h(p)\). For \(y>0\), fix \(y\) and set \(d=y/h(p)\). The centered
+even moments are \[
+\mathbb E(T-1/2)^{2k}
+=y^{2k}
+\left(\frac{p(1-p)}{h(p)^2}\right)^k
+\frac{p^{2k-1}+(1-p)^{2k-1}}{[p(1-p)]^{k-1}},
+\qquad k\ge 1.
+\] Every \(p\)-dependent factor is nonincreasing on \((0,1/2]\). For the
+first factor, \(h(p)/\sqrt{p(1-p)}\) is increasing. With \(r=p/(1-p)\),
+its derivative has the sign of \(r\log(1/r)-(1-r)\log(1+r)\), which is
+nonnegative by \(-\log r\ge 1-r\) and \(\log(1+r)\le r\). The other
+factors follow from convexity of the integer powers and monotonicity of
+\(p(1-p)\).
+
+The expansion of \(h(1/2+s)\) has negative coefficients for every
+positive even power of \(s\), and zero odd coefficients. It converges at
+\(s=\pm1/2\) by monotone convergence of the nonnegative terms in
+\(\log 2-h(1/2+s)\). Thus \(x=\mathbb E h(T)\) is minimized at the
+smallest feasible \(p\). Feasibility is \(1/2+(1-p)d\le 1\), since
+\(p\le1/2\). The smallest feasible \(p\) makes this inequality an
+equality because \(h(p)/(1-p)\) increases continuously from 0. With the
+upper row mean equal to 1, the complement of the ordered diagram is a
+rectangle of area \(1/2\). Its two entropies lie on the proposed
+boundary. If there is only one row mean or \(y=0\), the two coordinates
+are one of the boundary endpoints. This proves necessity in all cases
+with at most two row means.
+
+\subsection{Three row means with one
+endpoint}\label{three-row-means-with-one-endpoint}
+
+Write \(a=b(1-r)\), \(v=u(1-s)\) for \(0<r,s<1\). The event \(A=1\) is
+an L-shaped subset of a \(b\)-by-\(u\) rectangle, with a corner of
+relative area \(rs\) removed. Thus \[
+bu(1-rs)=1/2.
+\] Keep \(r,s\) fixed and scale \(b,u\) reciprocally, keeping this area
+equal to \(1/2\). Because \(x=\mathbb E h(T)\) and \(\Pr(A=1)=1/2\), one
+has \(2x=\mathbb E[g(T)\mid A=1]\). Conditional on \(A=1\), \(T/b\)
+takes the values \(1-r\) and 1 with probabilities independent of the
+scaling. The corresponding column statement holds for \(2y\) and
+\(S/u\).
+
+We use the following scaling fact. Let \(F(t)=-g(e^t)\) for \(t<0\), and
+let \(K\) be any fixed finitely supported nonpositive random variable.
+Define \(Z(t)\) by \(F(Z(t))=\mathbb E F(t+K)\). Then \(Z\) is convex.
+To prove it, set \(p=e^t\), \(m=F'\), and \(\chi=m'\). We have \[
+m(t)=\frac{-\log(1-p)}p=\sum_{k\ge0}\frac{e^{kt}}{k+1}.
+\] Both \(m\) and \(\chi\) are log-convex as sums of exponentials with
+nonnegative coefficients. In particular \(m\) is convex as a function of
+\(F\), since \(dm/dF=m'/m\) is increasing. Likewise \(\chi\) is convex
+as a function of \(m\), since \(d\chi/dm=\chi'/\chi\) is increasing. The
+ratio \(\chi/m^2\) also increases with \(t\), as \[
+mm''-2(m')^2
+=\frac{m-1-[1-(1-p)m]^2}{(1-p)^2}\ \ge\ 0.
+\] Here \(0\le 1-(1-p)m\le p\) follows from \(1\le m\le 1/(1-p)\); and
+\(m-1\ge p/2+p^2/3+p^3/4\ge p^2\), where the second inequality is
+\(p(6-8p+3p^2)/12\ge0\).
+
+Differentiating the equation for \(Z\) twice gives \[
+m(Z)Z''=\mathbb E\chi(t+K)-\chi(Z)
+\left(\frac{\mathbb E m(t+K)}{m(Z)}\right)^2.
+\] Put \(t_0=m^{-1}(\mathbb E m(t+K))\). Jensen's inequality for \(m\)
+as a function of \(F\) gives \(t_0\ge Z\). Applying Jensen to \(\chi\)
+as a function of \(m\) and using the increasing ratio gives \[
+\mathbb E\chi(t+K)\ \ge\ \chi(t_0)
+\ \ge\ \chi(Z)\left(\frac{m(t_0)}{m(Z)}\right)^2.
+\] Consequently \(Z''\ge 0\).
+
+Apply the scaling fact first with \(t=\log b\) and \(K=\log(T/b)\) under
+\(A=1\). This gives convexity of \(\log q_x=Z(t)\) on \(t<0\), with
+continuous extension to \(t=0\). Apply it again with \(t=\log u\) and
+\(K=\log(S/u)\) to get convexity for \(\log q_y\). Since \(\log u\) is a
+constant minus \(\log b\), the sum \(\log(q_xq_y)\) is convex along the
+scaling interval. By continuity its maximum occurs at an endpoint, where
+\(b=1\) or \(u=1\). One of the row or column posterior laws then has
+only two values, and the preceding case yields \(q_xq_y\le 1/2\). This
+completes the necessity proof for independent auxiliaries.
+
+\subsection{Passage to the lower
+envelope}\label{passage-to-the-lower-envelope}
+
+The same necessity holds if the infimum of \(I(C;D)\) is zero and
+independence is only attained in a limit. Indeed, for each candidate law
+replace \(C,D\) by \(U=\Pr(A=1\mid C)\) and \(V=\Pr(A=1\mid D)\). This
+preserves both conditional entropies and decreases mutual information.
+Take a weakly convergent subsequence of the laws of \((A,U,V)\) on
+\(\{0,1\}\times[0,1]^2\). The calibration equalities
+\(\mathbb E[(A-U)\varphi(U)]=0\) and \(\mathbb E[(A-V)\varphi(V)]=0\)
+for continuous \(\varphi\) pass to the limit, so \(U,V\) remain
+posteriors and \(\mathbb E h(U),\mathbb E h(V)\) remain the limiting
+conditional entropies. Lower semicontinuity of relative entropy under
+joint weak convergence of the law and its product of marginals gives
+\(I(U;V)=0\) at the limit. The proved independent-auxiliary bound
+applies there. Thus the equality curve bounds the whole zero plateau,
+including limiting points. This concludes the proof of the zero set.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.57\textwidth,keepaspectratio]{figures/independence-boundary.pdf}
+\caption{The fair-bit independence boundary. The shaded strip between
+the curves is attainable with independent observers after stabilization,
+and requires positive mutual information in one copy.}
+\end{figure}
+
+\section{Finite attainment and staircase
+reduction}\label{finite-attainment-and-staircase-reduction}
+
+\subsection{Finite attainment}\label{finite-attainment}
+
+\begin{lemma}[Finite attainment]\label{lemma:attainment}
+Let \((A,B)\) have a fixed joint
+law with support of size \(s\). At every pair of feasible conditional
+entropies \(x=H(A|C), y=H(B|D)\), the infimum of \(I(C;D)\) is attained
+with at most \(s+2\) symbols in each auxiliary. Every finite point of
+the closed region has a finite realization.
+\end{lemma}
+
+\begin{proof} Start with positive-weight rows \(C=c\) and keep each
+row law of \((A,B,D)\) fixed. In variable row weights \(w\), preserve
+normalization, the \(s-1\) independent source probabilities, and the
+original value of \(x\), which is linear. For each original positive
+column use its original posterior \(P(B|d)\) as a predictor. Its
+expected logarithmic loss is affine in \(w\), bounds the new \(H(B|D)\)
+above by Gibbs' inequality, and equals \(y\) at the original weights.
+Zero posterior entries have zero probability in every retained row and
+may be ignored. Impose the single constraint that this affine loss be at
+most \(y\). The feasible set is a compact polytope containing the
+initial weights. The objective \(H(D)-\sum_c w_c H(D|C=c)\) is concave
+in \(w\), so a vertex has objective at most the original. At a vertex
+there are at most \(s+2\) positive weights: otherwise there is a nonzero
+perturbation on the positive coordinates annihilating the equalities and
+the loss, and both signs remain feasible for a sufficiently small
+perturbation. Interchange the two observers and repeat. Neither entropy
+cap is exceeded and neither alphabet exceeds \(s+2\).
+
+Independently replace each output by a fresh draw from its own marginal
+with a variable probability. Conditional entropy varies continuously to
+the source entropy, data processing decreases the objective, and the
+other observer's marginal experiment is preserved. Thus both entropies
+can be restored exactly. Apply this compression to a minimizing sequence
+and take a subsequence in the fixed finite simplex. Continuity gives
+attainment; the same argument with varying entropy targets treats
+closure. To attain a larger finite \(z\), append the same independent
+finite random variable to both observers, with entropy equal to the
+desired excess. Arbitrary nonnegative finite entropies are obtainable by
+continuity on finite simplexes of sufficient size.
+\end{proof}
+
+For the fair bit this yields an attaining pair with at most four output
+labels on each side. Any finite minimizer, even with more labels, is
+subject to the following fixed-observer argument.
+
+Fix a finite observer \(D\) with its joint law with \(A\) prescribed,
+and restrict \(D\) to its positive-probability labels. Call a label of
+an observer \emph{pure} if the label determines \(A\), and
+\emph{ambiguous} otherwise.
+
+\subsection{Reduction for a fixed
+observer}\label{reduction-for-a-fixed-observer}
+
+Let \(m\) be the number of ambiguous labels of \(D\). Suppose
+\(H(A\mid D)>0\), \(x_0>0\), and the minimum of \(I(C;D)\) subject to
+\(H(A\mid C)\le x_0\) is positive. Then an optimizer exists with at most
+\(m+1\) values of \(C\). More precisely, after merging duplicate
+conditional rows, every optimizer is a staircase. There is an ordering
+common to the optimizing rows of all ambiguous columns so that class 1
+occupies a prefix in each row. The pure columns always retain their
+forced class. For every prefix there is at most one optimal row.
+
+For a row of \(C\), write \(w_{aj}=\Pr(A=a,D=j\mid C)\),
+\(t_j=\sum_a w_{aj}\), and \(u=\sum_j w_{1j}\). The possible rows
+constitute the finite probability simplex restricted to the globally
+allowed \((a,j)\) cells. Optimizing the law of the row amounts to
+maximizing \(\mathbb E H(t)\) subject to \(\mathbb E h(u)\le x_0\) and
+the prescribed coordinate means \(\mathbb E w_{aj}=P(A=a,D=j)\). Every
+point in the convex hull of the row vector together with \((h(u),H(t))\)
+is realized by a finite mixture. This convex hull is compact, so an
+optimizer exists.
+
+The maximal objective as a function of the vector mean and entropy cap
+is concave, and the prescribed parameters are in the relative interior
+of its domain. The mean has all coordinates positive on the restricted
+simplex, and choosing \(C=A\) achieves entropy zero for every nearby
+mean. The positive cap thus leaves an open neighborhood in the domain
+after restricting to the mean's affine hull. A supporting supergradient
+yields coefficients \(\ell_{aj}\) and \(\lambda\ge 0\) such that every
+row used with positive probability must maximize \[
+H(t)-\lambda h(u)+\sum_{a,j}\ell_{aj}w_{aj}.
+\] Indeed, the supporting inequality applies to each point mass on a
+row, with cap equal to that row's entropy. Optimality of the averaged
+law demands equality in the bound and, if \(\lambda>0\), equality in the
+entropy cap. The coefficient \(\lambda\) is positive, since otherwise
+the same bound would certify optimality in the unrestricted problem,
+where a constant \(C\) is feasible and gives \(I(C;D)=0\).
+
+In fact \(\lambda<1\). The fixed-observer minimal mutual information at
+cap zero is \(I(A;D)\). The supporting inequality at cap zero gives
+\(I(A;D)\ge z+\lambda x_0\). On the other hand, \[
+x_0+z-I(A;D)=H(A\mid C,D)+I(C;D\mid A)>0.
+\] For strictness, equality would force deterministic recovery of \(A\)
+from \((C,D)\) and conditional independence given \(A\). Then any
+ambiguous row and any ambiguous column would jointly contain both
+classes with positive probability. There is an ambiguous column by
+assumption, and \(x_0>0\) requires an ambiguous row. Therefore
+\((I(A;D)-z)/x_0<1\).
+
+For fixed \(t\), the row objective is strictly convex in the allocation
+\(w_{1j}\) within any occupied ambiguous column \(j\), with the other
+allocations fixed. Its nonlinear part is \(-\lambda h(u)\), and its
+interval of variation is \([0,t_j]\). Hence any maximizing row assigns
+the column entirely to one class. If the maximizing row is mixed,
+differentiating at each of those endpoints shows that the column is
+assigned to class 1 when \(\ell_{1j}-\ell_{0j}>\lambda h'(u)\) and to
+class 0 when the reverse strict inequality holds. The strict sign
+follows from strict convexity: at a left endpoint which is a maximizer
+the right derivative must be negative, and at a right endpoint the left
+derivative must be positive. An ambiguous column cannot be unoccupied in
+any maximizing row. If it were unoccupied, one could move a small mass
+\(\varepsilon\) from any occupied cell to the new column, keeping its
+class unchanged. This keeps \(u\) fixed while gaining
+\(-\varepsilon\log\varepsilon+O(\varepsilon)\) in the objective. Thus no
+ambiguous column has a tie at the threshold of a mixed row, and the
+common ordering by decreasing \(\ell_{1j}-\ell_{0j}\) determines the
+prefixes.
+
+Fix a candidate prefix and let \(G_a\) be the set of columns assigned to
+class \(a\), including the corresponding pure columns. For fixed \(u\),
+maximizing the entropy and affine term within each class gives the
+unique distribution proportional to \(\exp(\ell_{aj})\) on \(G_a\),
+whenever its class mass is positive. For two nonempty groups, the
+remaining objective is \[
+(1-\lambda)h(u)+(1-u)\log L_0+u\log L_1,
+\qquad L_a=\sum_{j\in G_a}\exp(\ell_{aj}).
+\] It has a unique maximizer with \(0<u<1\). For an empty group, only
+the appropriate pure row is possible, again with a unique maximizing
+conditional distribution. A pure-0 row is part of the empty ambiguous
+prefix, and is possible only when there is no forced class-1 column,
+since otherwise its two groups are both nonempty. The corresponding
+statement holds for a pure-1 row and the full prefix. These endpoint
+rows therefore add no prefixes to the count. Distinct optimal rows are
+indexed by at most the \(m+1\) possible ambiguous prefixes. Duplicate
+rows can be merged without changing the conditional entropies or
+\(I(C;D)\).
+
+\subsection{Joint staircase classification at a positive
+optimum}\label{joint-staircase-classification-at-a-positive-optimum}
+
+Assume \(x_0,y_0>0\), and that the global minimum at these two caps is
+positive. Each entropy is strictly below \(\log 2\), since an observer
+with cap \(\log 2\) can be constant, yielding zero mutual information. A
+minimizer, after merging duplicate conditional rows and columns as
+needed, is a fixed-observer optimum in both directions. Its two entropy
+caps are active. To justify use of the fixed-observer result when one
+conditional entropy might initially be zero, consider an observer \(D\)
+determining \(A\). For this fixed \(D\), the optimum over \(C\) is
+\(\log 2-x_0\), attained by conditional independence given \(A\); the
+constraint for \(C\) binds at \(x_0>0\). Then \(C\) is ambiguous.
+Optimizing against that \(C\) invokes the strict multiplier argument and
+forces \(H(A\mid D)=y_0>0\), contradicting the initial determinism. This
+argument applies in either direction.
+
+Let \(k_C,k_D\) be the alphabet sizes and \(p_C,p_D\) their counts of
+pure labels. The fixed-observer bounds give \[
+k_C\le k_D-p_D+1,\qquad k_D\le k_C-p_C+1,
+\] so \(p_C+p_D\le2\). A pure label of a given class is unique on each
+side after merging, by uniqueness within its endpoint prefix. The
+jointly optimal class assignments must fall into two families.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If \(D\) has no pure column, every mixed row assigns class 1 to the
+  first ambiguous column and class 0 to the last. Both columns must
+  themselves contain both classes. Because each ambiguous column is
+  occupied in every row, a pure-0 row and a pure-1 row are required.
+  Thus \(p_C=2\), and the inequalities force \(k_C=k_D+1\).
+\item
+  If \(D\) has exactly one pure column, say of class 0, there is no
+  pure-1 row by the fixed-observer argument. Every mixed row must put
+  class 1 in the first ambiguous column, since its class-1 mass cannot
+  come from the pure column. This first ambiguous column also requires
+  some class-0 mass, and hence there must be a pure-0 row. Thus
+  \(p_C=p_D=1\) with the same class, and \(k_C=k_D\). The case where
+  \(D\) has both pure columns is the transpose of the first family.
+\end{enumerate}
+
+In each case the cardinality inequalities are equalities, so every
+possible prefix of ambiguous columns occurs in the relevant ordering.
+The bound of four labels per side provides an attaining law of one of
+five sizes. Without this bound, the same two families describe every
+reduced finite optimizer. Alternating row and column merges until
+neither applies terminates because each merge reduces the total label
+count.
+
+\subsection{Necessary equations on the positive
+patterns}\label{necessary-equations-on-the-positive-patterns}
+
+Every cell in the classified patterns has positive marginal probability.
+Indeed, every ambiguous column is occupied in each row, and the Gibbs
+weights of an allowed pure column are positive whenever its assigned
+class has positive row mass. The pure rows and pure columns in the same
+array have matching classes.
+
+Let \(p_i=P(C=i)\), \(q_j=P(D=j)\), \(u_{ia}=P(A=a\mid C=i)\), and
+\(v_{ja}=P(A=a\mid D=j)\). Let \(\lambda\) and \(\mu\) be the
+entropy-cap multipliers from the two fixed-observer problems. Subtract
+the same constant from every \(\ell_{aj}\) so that the maximal row
+objective is zero. For a realized row assignment with group sums
+\(L_a=\sum_{j\in G_a}\exp(\ell_{aj})\), maximizing over \(u\) yields \[
+L_0^{1/(1-\lambda)}+L_1^{1/(1-\lambda)}=1,\qquad
+u_{ia}=L_a^{1/(1-\lambda)}.
+\] The Gibbs expression for an occupied cell with assigned class \(a\)
+becomes \[
+P(C=i,D=j)=p_i\,u_{ia}^{\lambda}\exp(\ell_{aj}).
+\] There is an analogous column factorization with exponent \(\mu\).
+Each class's support is a connected bipartite Ferrers graph after
+deleting rows and columns in which that class never occurs. Comparing
+the row and column factorizations along the edges gives one constant
+\(K_a\) per class, and hence \[
+\frac{P(C=i,D=j)}{p_iq_j}=K_a u_{ia}^{\lambda}v_{ja}^{\mu}
+\] on cells of class \(a\). The class-zero graph is connected through
+the pure-zero row; the last row covers all incident columns of the
+class-one graph. Equating the two formulas on each class graph therefore
+gives a single positive constant without dividing by an absent class
+posterior. For two successive row prefixes crossing column \(j\), the
+increase in \(u_{i1}^{1-\lambda}\) is \(K_1 q_j v_{j1}^{\mu}\) and the
+decrease in \(u_{i0}^{1-\lambda}\) is \(K_0 q_j v_{j0}^{\mu}\). Across
+successive columns the powered class-one posterior strictly decreases
+and the powered class-zero posterior strictly increases, by the
+corresponding row-prefix sums. Empty sums at pure ends are zero.
+
+Orient the rectangle with its longer side as rows. Its row prefix
+lengths are \(0,1,\ldots,m\) on \((m+1)\times m\). A square has prefix
+lengths \(0,1,\ldots,m-1\) on \(m\times m\). A positive optimum with
+interior caps uses at least two labels per observer. Thus, up to
+transposition and relabeling, the four-label reduction leaves
+\(2\times2,3\times2,3\times3,4\times3,4\times4\). The next two sections
+exclude every nonbinary possibility. In fact their arguments cover both
+families at arbitrary size.
+
+\section{The index of a stationary
+staircase}\label{the-index-of-a-stationary-staircase}
+
+Throughout this proof, a cell is a pair of auxiliary labels with
+positive mass and its prescribed class \(a=0\) or \(1\). All
+perturbations preserve these assignments.
+
+\begin{theorem}[Staircase index]\label{theorem:index}
+Order the \(n\) rows by increasing
+class-one prefix and use the common order of the \(m\) columns. More
+precisely, row \(i\) has prefix length \(i\), for \(0\le i<n\), with
+columns numbered from \(1\) to \(m\). In a rectangle \(n=m+1\). In a
+square \(n=m\) and the last column is pure zero. Suppose the consecutive
+row posteriors strictly increase and the consecutive column posteriors
+strictly decrease. Write \(P=(P_{ij})\), \(x=H(A|C)\), \(y=H(A|D)\),
+\(z=I(C;D)\) and \(\pi=P(A=1)\). If \(P\) is stationary on the open
+probability simplex for \[
+ F=z+\lambda x+\mu y-\kappa\pi,\qquad 0<\lambda,\mu<1,
+\] its Hessian there has exactly \(n+m-2\) negative eigenvalues.
+Consequently a positive minimum under a fixed prior and two entropy
+constraints cannot have any of the shapes \(3\times3,4\times3,4\times4\)
+or their transposes.
+\end{theorem}
+
+The fixed-observer optimality equations of the staircase reduction give
+the hypothesis. Writing \(p_i,q_j\) for the marginal masses and
+\(u_{ia},v_{ja}\) for the class posteriors, these equations are \[
+ P_{ij}=p_iq_jK_a u_{ia}^{\lambda}v_{ja}^{\mu}.
+\] The adjacent-prefix difference equations give the strict posterior
+orders, including any pure ends. Taking \(\kappa=\log(K_1/K_0)\) gives
+stationarity on the normalized simplex even though the original problem
+fixes the prior.
+
+\subsection{Lifting the entropy
+functional}\label{lifting-the-entropy-functional}
+
+Put \(t=e^\kappa\). Use trial row and column masses \(c_i,d_j>0\)
+summing separately to one, and trial row and column posteriors
+\(U_i,V_j\) for class one. Write \(U_{i1}=U_i\), \(U_{i0}=1-U_i\), and
+likewise for \(V\). A pure row or column has its posterior fixed. All
+other trial posteriors are in \((0,1)\). Consider \[
+ E=\sum_{ij}P_{ij}\log\frac{P_{ij}}{c_i d_j t^a U_{ia}^{\lambda}V_{ja}^{\mu}} .
+\] Minimizing the trial variables at fixed \(P\) gives \(F(P)\). The
+difference is the sum of the two marginal relative entropies and the
+posterior relative entropies weighted by \(\lambda p_i,\mu q_j\). The
+minimizing trials are the actual marginals and posteriors. The Hessian
+in these variables is positive definite there on the product of open
+simplexes. Conversely, minimizing in normalized \(P\) at fixed trials
+gives \(-\log Z\), where \[
+ Z=\sum_{ij}c_i d_j t^a U_{ia}^{\lambda}V_{ja}^{\mu}.
+\] The minimizing table is the normalized summand. Its Hessian in \(P\)
+is positive definite on the simplex tangent. At the stationary law both
+minimizing conditions hold. Completing squares in either order, by the
+Schur complement inertia identity (Haynsworth inertia additivity), shows
+that the negative index of \(F\) equals that of \(-\log Z\) on the trial
+variables. As \(Z\) is stationary and positive there, this is the
+positive index of \(Z\).
+
+At fixed \(c,d,V\), maximize \(Z\) over the mixed \(U_i\). Put
+\(r=1-\lambda\) and set \[
+ A_i=\sum_{j>i}d_j(1-V_j)^\mu,\quad B_i=t\sum_{j\le i}d_j V_j^\mu,\quad
+ L_i=(A_i^{1/r}+B_i^{1/r})^{r}.
+\] The row contribution divided by \(c_i\) is
+\(A_i(1-U_i)^\lambda+B_i U_i^\lambda\). Its maximum is \(L_i\), attained
+at \(U_i=(B_i/L_i)^{1/r}\). Its second derivative is strictly negative
+in each mixed row. The value formula holds at pure endpoints. A further
+completion of squares preserves the positive index on passing from \(Z\)
+to \(\widehat Z=\sum_i c_i L_i\). Stationarity in \(c\) forces the row
+radii \(L_i\) to coincide.
+
+\subsection{Independent radius and posterior
+coordinates}\label{independent-radius-and-posterior-coordinates}
+
+Set \(b_0=1\) and \(b_i=L_i/L_0\) for \(i>0\). Take as additional
+coordinates the mixed-row maximizing posteriors \(u_i=(B_i/L_i)^{1/r}\).
+The endpoint \(u_0=0\) and, in the rectangle, \(u_m=1\) are fixed. These
+variables are local smooth coordinates for the column trials \((d,V)\).
+To see this put \[
+ X_i=b_i u_i^r/t,\qquad Y_i=b_i(1-u_i)^r .
+\] For the column between rows \(j-1,j\), write \(e_j=X_j-X_{j-1}\),
+\(g_j=Y_{j-1}-Y_j\), and \(N(e,g)=(e^{1/\mu}+g^{1/\mu})^\mu\). Both
+increments are positive at the law in question and nearby. The inverse
+map is \[
+ d_j=L_0 N(e_j,g_j),\qquad V_j=\frac{e_j^{1/\mu}}{e_j^{1/\mu}+g_j^{1/\mu}} .
+\] In a square add \(d_m=L_0Y_{m-1}, V_m=0\). Normalization gives
+\(L_0\) as the reciprocal of the sum of the chord norms plus the final
+pure-column term when present. Differencing \(A_i=L_0Y_i\),
+\(B_i=tL_0X_i\) proves the formulas, and telescoping reconstructs these
+cumulative sums. This proves full rank at pure endpoints as well as at
+mixed cuts.
+
+On \(b_i=1\) write \(S(u)=1/L_0\). It is the sum of the chord norms of
+the increasing arc \[
+ X(u)=u^{1-\lambda}/t,\qquad Y(u)=1-(1-u)^{1-\lambda}
+\] plus \(1-Y(u_{m-1})\) in the square. Here the vertical coordinate has
+been reversed to make both chord increments positive. On this manifold
+\(\widehat Z=1/S(u)\) for every \(c\). Thus \(S\) is stationary at our
+cuts.
+
+\subsection{A centroid inequality for the
+chords}\label{a-centroid-inequality-for-the-chords}
+
+Use the tangent slope \(w=Y'/X'=t(u/(1-u))^\lambda\) as cut coordinate.
+The left endpoint is \(w=0\); the right endpoint is \(w=\infty\) for a
+terminal pure-one row. Each chord slope \(s=\Delta Y/\Delta X\) is
+strictly between its endpoints and is their centroid with weight \(dX\),
+since \(s=\int w\,dX/\int dX\).
+
+The corresponding column posterior is \(v=1/(1+s^{1/\mu})\). The norm
+gradient in the two increments is \((T,W)=(v^{1-\mu},(1-v)^{1-\mu})\).
+As \(s\) increases, \(W\) increases and \(T\) decreases, with
+\(d(-T)/dW=s\). For consecutive chord slopes \(s_l<s_r\) define \[
+ R=\frac{T_l-T_r}{W_r-W_l}=\frac{\int_{s_l}^{s_r}s\,dW}{\int_{s_l}^{s_r}dW}.
+\] In the square the final pure column gives \(s_r=\infty,T_r=0,W_r=1\).
+Differentiating its term \(1-Y\) gives the same endpoint formula. The
+derivative of \(S\) in an interior cut \(X_i\) is exactly
+\((W_r-W_l)(R-w_i)\). Hence \(R=w_i\) at stationarity.
+
+Both centroid weights have the same form. As functions of slope \(b\),
+\(X\) for the row arc and \(W\) for the column arc are positive
+multiples of \[
+ G(b)=\left(\frac{(b/a)^{1/\nu}}{1+(b/a)^{1/\nu}}\right)^{1-\nu},
+ \qquad 0<\nu<1,\quad a>0 ,
+\] with \((\nu,a)=(\lambda,t)\) and \((\mu,1)\) respectively. Write
+\(\rho=G'\) and \(h_b=(b/a)^{1/\nu}/(1+(b/a)^{1/\nu})\). Then \[
+ D(b)=\frac{b\rho'(b)}{\rho(b)}
+ =\frac{1-2\nu}{\nu}-\frac{2-\nu}{\nu}h_b .
+\] This derivative is strictly decreasing and bounded. The centroid
+\(M(l,h)\) of \(\rho\) on \([l,h]\) increases in each finite positive
+endpoint. The sum of the partial derivatives of \(\log M\) in the
+variable log endpoints is strictly less than one. Scaling both endpoints
+by \(e^\epsilon\) gives \[
+ \left.\frac{d}{d\epsilon}\log M(e^\epsilon l,e^\epsilon h)\right|_0
+ =1+\frac{\operatorname{Cov}(b,D(b))}{\mathbb E b}<1 .
+\] Here expectation uses the normalized restricted density. The
+covariance is strictly negative since the interval is nontrivial and
+\(D\) strictly decreases. An endpoint fixed at zero or infinity is
+unchanged by scaling. The density behaves as a constant times
+\(b^{(1-\nu)/\nu-1}\) at zero and \(b^{-1-1/\nu}\) at infinity. Its
+first moment exists there, and boundedness of \(D\) justifies
+differentiation.
+
+Use \(z_i=\log w_i\) for the mixed cuts. The successive centroid maps
+from row endpoints to column slopes and back to row centroids have
+nonnegative Jacobians in log coordinates with row sums below one. Fixed
+endpoints contribute no derivative. Their composed Jacobian
+\(J=\partial(\log R_i)/\partial z\) also has nonnegative entries and row
+sums below one. At a stationary polygon the Hessian of \(S\) in \(z\) is
+\(D_+(J-I)\), where the diagonal entries of \(D_+\) are
+\((dX_i/dz_i)(W_r-W_l)w_i>0\). This follows by differentiating the cut
+gradient, whose vanishing removes derivatives of the prefactor. This
+Hessian is symmetric, strictly diagonally dominant and has negative
+diagonal, so it is negative definite. The argument applies to every
+stationary polygon.
+
+\subsection{Counting directions and preserving the
+constraints}\label{counting-directions-and-preserving-the-constraints}
+
+There are \(k=n-1\) free row masses and \(k\) radius ratios. In the
+coordinates \(c_i\) for \(i>0\), \(b_i\) for \(i>0\), and the mixed
+\(u_i\), the function is \[
+ \widehat Z=L_0(b,u)\left[1+\sum_{i>0} c_i(b_i-1)\right].
+\] At \(b_i=1\) its Hessian has zero \(c,c\) and \(c,u\) blocks and
+\(c,b\) block \(L_0 I_k\). Its \(u,u\) block is the Hessian of \(1/S\),
+positive definite by the centroid argument and stationarity. The
+\((c,b)\) principal block has \(k\) positive and \(k\) negative
+eigenvalues, since its quadratic form is
+\(2L_0 c^\mathsf Tb+b^\mathsf T H b\) in increments \((c,b)\) and a
+linear change of \(c\) removes the second term. The \(b,b\) block of its
+inverse is zero. Schur complementation therefore leaves the \(u,u\)
+block unchanged. The positive index is \(k\) plus the number of mixed
+rows, or \(n+m-2\) since both masks have \(m-1\) mixed rows.
+
+The fixed-prior, fixed-\(x,y\) level set is a smooth submanifold
+locally. The gradients of \(x,y,\pi\) in cell variables modulo
+normalization are represented by \(-\log u_{ia},-\log v_{ja},a\). In a
+square the pure-zero row ranges over distinct column posteriors of class
+zero, and the pure-zero column ranges over distinct row posteriors of
+that class. In a rectangle the pure-zero row likewise distinguishes
+columns, and the first column's class-one cells range over distinct row
+posteriors, including the pure-one row. Hence a linear combination
+constant on all cells loses first its \(y\) coefficient, then its \(x\)
+coefficient and finally its \(\pi\) coefficient. The indicated pairs
+exist on each larger mask. The implicit function theorem gives a
+feasible smooth curve through any vector in the common tangent space. At
+most three negative directions are lost on restricting to this subspace.
+For \(n+m\ge6\) there is a tangent vector with strictly negative
+quadratic form. Along the feasible curve the second derivative of \(F\)
+is this quadratic form since the simplex gradient vanishes. On the curve
+\(F-z\) is constant. Thus \(z\) decreases for small nonzero
+displacements, with all cell masses still positive. This contradicts
+local minimality.
+
+\section{The two-column rectangle}\label{the-two-column-rectangle}
+
+The same index argument eliminates \(3\times2\) at the fair prior. The
+free-prior index is three, so the three constraint counts alone are
+insufficient. Reflection preserves both entropy constraints to first
+order and supplies the missing direction.
+
+Here there is only one free row cut \(u\in(0,1)\). For \(t=e^\xi\) write
+\(S_\xi(u)\) for the two-chord sum in the index proof and put
+\(H(\xi)=\max_{0\le u\le1}\log S_\xi(u)\). The endpoint cuts give the
+norm of the chord from 0 to 1. Every interior cut strictly increases
+that value by strict triangle inequality, since the arc has strictly
+increasing slope and the norm exponent \(1/\mu\) exceeds one. A maximum
+is interior. Every interior critical point is a strict maximum with
+strictly negative second derivative by the centroid Hessian lemma. There
+can be only one: two such maxima would have an interior minimum between
+them. Thus the cut of any stationary table is precisely the unique
+maximizer. Compactness and uniqueness give continuity of the maximizer,
+and its nonzero second derivative gives smooth dependence on \(\xi\)
+locally by the implicit function theorem.
+
+For a fixed interior cut, each chord length has the form
+\(N_\xi=[(e^{-\xi}a)^{1/\mu}+b^{1/\mu}]^\mu\) with \(a,b>0\). Its
+logarithm is strictly convex in \(\xi\). The log of the sum of the two
+lengths is strictly convex as well: its second derivative is the
+length-weighted sum of the two log second derivatives plus a nonnegative
+weighted variance of their first derivatives. The optimized \(H\) is
+strictly convex. Indeed, use its maximizing cut at an interior convex
+combination and apply the strict inequality at that fixed cut.
+Differentiation at the optimum gives \[
+ H'(\xi)=-\sum_j\frac{N_j}{S_\xi}v_j=-\sum_j q_jv_j=-\pi
+\] when the cut comes from a stationary table: the individual log
+derivative is \(-v_j\), and the inverse radius formula gives
+\(q_j=N_j/S_\xi\). Reversing the cut \(u\mapsto1-u\) interchanges the
+two chords and swaps their coordinates, giving
+\(S_{-\xi}(1-u)=e^\xi S_\xi(u)\). Therefore \(H(-\xi)=\xi+H(\xi)\) and
+\(H'(0)=-1/2\). Strict convexity forces \(\xi=0\) for any stationary
+table with fair prior. At \(\xi=0\) uniqueness gives \(u=1/2\). Its two
+column masses coincide and their posteriors are complementary. The fair
+prior also forces the two pure row masses to coincide. The cell
+factorization now shows that simultaneous reversal of both axes fixes
+the table and exchanges its two source classes.
+
+On the normalized cell simplex consider vectors odd under this reversal.
+Restrict the trial variables in the entropy lift to their odd tangent
+directions as well. All Schur complements in the index proof commute
+with the reversal at this invariant stationary point: the Hessians have
+zero even--odd cross terms and the eliminated definite blocks remain
+definite on each part. To count the positive index of \(\widehat Z\) on
+the odd subspace, normalize the three radii by their arithmetic mean
+instead of by the first radius. This is a smooth change of contrast
+coordinates and commutes with the row reversal. The odd row-mass
+variations form one dimension, as do the odd radius contrasts. Their
+Hessian pairing is nonzero: if \(\overline L\) denotes the mean radius
+and \(b_i=L_i/\overline L\), the mixed form is
+\(\overline L\sum_i \delta c_i\,\delta b_i\) at \(b_i=1\). The odd mass
+pairs to zero with the mixed-posterior direction. The central cut \(u\)
+is the further odd direction because it transforms to \(1-u\); its
+fixed-contrast curvature for \(\widehat Z=1/S\) is positive. Completing
+the same two-by-two mass/contrast square as before gives two positive
+directions in the odd trial block, hence two negative directions in the
+odd normalized cell block of \(F\).
+
+The entropy functions \(x,y\) are invariant under reversal, so both
+differentials vanish on every odd vector. Imposing the prior removes at
+most one dimension from the odd negative subspace. The remaining
+negative vector is tangent to all three constraints. Their independence
+follows just as in the rectangle proof: the pure-zero row distinguishes
+the two column posteriors and the class-one cells of the first column
+distinguish the middle and pure-one row posteriors. The implicit
+function theorem gives the same contradiction by an exact level-set
+curve. This excludes \(3\times2\) and its transpose at every interior
+positive target.
+
+\section{Completion, extremizers and atom
+counts}\label{completion-extremizers-and-atom-counts}
+
+Consider first \(0<x,y<r\) and \(\alpha\beta<1/2\). The independence
+result and compactness give a positive minimum at these caps. For caps,
+the independence criterion is unchanged because \(f^{-1}\) is
+increasing. At a reduced minimizer Section~\ref{finite-attainment-and-staircase-reduction} gives the two staircase
+families. Section~\ref{the-index-of-a-stationary-staircase} excludes every nonbinary member with at least six
+rows and columns in total. Section~\ref{the-two-column-rectangle} excludes the only remaining
+nonbinary member, the three-by-two rectangle. The binary square has one
+pure row and one pure column of the same class. After a common state
+relabeling the single opposite-class cell has mass exactly \(1/2\). The
+two entropy constraints determine the mixed row and column masses
+uniquely as \(\beta\) and \(\alpha\). The table is therefore exactly
+that of Section~\ref{the-fair-bit-envelope}. Zero-mass rows and cells introduce no missing
+boundary cases: one first deletes zero-mass labels; the fixed-observer
+argument proves full support on the remaining grid for an interior
+positive optimum.
+
+This also classifies all attained finite interior positive-branch
+optimizers. Begin with any one of them, without an alphabet bound. Merge
+duplicate conditional rows or columns until neither operation applies.
+Each merge preserves \(x,y,z\), and the finite procedure terminates. The
+mask classification holds with any number of levels, and the index
+theorem excludes every larger size. The resulting law on coarse outputs
+\((C_0,D_0)\) is the binary table just identified. The functions
+\(C_0=C_0(C)\) and \(D_0=D_0(D)\) preserve mutual information. Expanding
+by the chain rule gives \[
+ I(C;D)-I(C_0;D_0)
+ = I(C;D_0|C_0)+I(C_0;D|D_0)+I(C;D|C_0,D_0)=0 .
+\] Each summand vanishes. Consequently
+\(P(C,D|C_0,D_0)=P(C|C_0)P(D|D_0)\). The state is a function of
+\((C_0,D_0)\), which proves the stated independent-refinement
+description. Conversely, independent local refinements with recoverable
+coarse symbols preserve all three coordinates.
+
+On \(x=0\) the first observer determines \(A\) and data processing gives
+\(z\ge r-y\); the witness attains it. Interchanging observers handles
+\(y=0\). If either entropy is \(r\), a constant observer gives zero and
+the table has the same value. On \(\alpha\beta=1/2\) the product witness
+attains zero. Together with Section~\ref{the-independence-face}--5 these cases prove Theorem~\ref{theorem:envelope}
+for the entire closed region. The function is continuous where the
+branches meet, and Section~\ref{finite-attainment-and-staircase-reduction} gives a finite realization at every
+limiting lower-envelope point. The same lower bound holds if countable
+or measurable observations are allowed. Replace each observation by its
+real-valued class-one posterior, preserving its conditional entropy and
+decreasing mutual information by data processing. Quantize the two
+posteriors on successively finer dyadic partitions. The conditional
+entropies converge by bounded martingale convergence and continuity of
+binary entropy, and the quantized mutual informations are at most the
+original one. Continuity of the displayed envelope passes its
+finite-alphabet bound to the limit.
+
+\textbf{Sharp minimum joint support.} The size below counts positive
+atoms of \((A,C,D)\); adjoining \(B=1-A\) preserves it.
+
+\begin{longtable}[]{@{}lr@{}}
+\toprule\noalign{}
+Position in the entropy square & Minimum support \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Any of the four corners & 2 \\
+Any open edge & 3 \\
+Interior, \(\alpha\beta\le1/2\) & 4 \\
+Interior, \(\alpha\beta>1/2\) & 5 \\
+\end{longtable}
+
+At each corner the two source states require two atoms, and the witness
+uses two. On an open edge two atoms would make both outputs
+deterministic functions of the binary state and hence give each
+conditional entropy either \(0\) or \(r\). Three atoms in the witness
+suffice. In the positive interior all four cells have positive mass, and
+the refinement classification proves minimality. On the interior
+frontier, independent informative outputs require at least a two-by-two
+product support. On the strict plateau, four joint atoms would force a
+two-by-two product grid with the state a deterministic Boolean function
+on it. A singleton class has probability \(1/2\), giving the rectangular
+frontier after relabeling. A two-cell class either uses a single input
+or is a parity rule. In the parity case fairness forces at least one
+input marginal to be fair, so the other observer is independent of the
+state. A single-input rule also gives an uninformative observer. None of
+these possibilities has both observers informative strictly above the
+frontier. The split of the \(11\) cell in Section~\ref{the-fair-bit-envelope} gives five atoms at
+every such point. For instance \(\alpha=\beta=3/4\) yields the explicit
+masses \(1/16,3/16,3/16,1/16,1/2\) on the four class-zero cells and the
+class-one \(11\) cell. This corrects the literal atom count while
+realizing the conjectured ordinate exactly.
+
+\textbf{Midpoint.} Taking \(\alpha=\beta=f^{-1}(r/2)\) gives the exact
+cost \(0.0630207119375607793096885\ldots\) nats. The minimizing
+expression is the entropy formula in Theorem~\ref{theorem:envelope}. The quoted precision can
+also be obtained with sign-checked bisection and interval evaluation.
+Appendix~\ref{appendix-b.-a-quantitative-fair-midpoint-certificate} gives an independent likelihood certificate and a
+quantitative stability estimate for nearly optimal midpoint laws.
+
+\section{Stabilization and Conjecture
+3}\label{stabilization-and-conjecture-3}
+
+For this section and Section~\ref{efficient-contact-for-finite-sources}, take a finite source \(A\), write
+\(H=H(A)\), and pair it with a bijective image. Let \(W\) be the closed
+one-copy region in the same conditional-entropy coordinates and \(W^*\)
+the closure of the union of normalized block regions for independent
+copies. Section~7 of \cite{cc} asserts strict inclusion for the fair bit
+in Conjecture 3. Our Theorem~\ref{theorem:envelope} implies that conclusion. The following
+short argument also gives a quantitative bound for biased sources.
+
+\begin{proposition}[Binary one-copy obstruction]\label{proposition:obstruction}
+Let \(A\) have
+Bernoulli parameter \(0<p<1\) and put \(q=1-p\). Then \[
+2pq\frac{(H-x)(H-y)}{H^2}
+\leq \sqrt{(x+y+z-H)/2}+\sqrt{z/2}.
+\]
+\end{proposition}
+
+\begin{proof} Put \(P_i=P_{C|A=i}\) and \(R_i=P_{D|A=i}\). Write
+\(t=\|P_1-P_0\|_{\rm TV}\) and \(s=\|R_1-R_0\|_{\rm TV}\). The common
+part of the \(P_i\) has mass \(1-t\). Generate \(C\) by a selector
+independent of \(A\) that chooses this common channel with probability
+\(1-t\) and the residual channel otherwise. Revealing the selector can
+only increase information, hence \(H-x\le tH\). The argument includes
+\(t=0,1\) by dropping branches of weight zero; similarly \(H-y\le sH\).
+
+Let \(Q=qP_0\otimes R_0+pP_1\otimes R_1\) and \(M=P_C\otimes P_D\).
+Expansion gives \(Q-M=pq(P_1-P_0)\otimes(R_1-R_0)\), hence
+\(\|Q-M\|_{\rm TV}=2pqts\). The joint law \(P_{ACD}\) has divergence
+\(I(C;D|A)\) from the law that uses these conditionally independent
+channels. Marginalization and Pinsker give
+\(\|P_{CD}-Q\|_{\rm TV}\le\sqrt{I(C;D|A)/2}\). Another application of
+Pinsker bounds \(\|P_{CD}-M\|_{\rm TV}\) by \(\sqrt{z/2}\). Use the
+triangle inequality and the identity \begin{equation}\label{eq:entropy-balance}
+x+y+z-H=H(A|C,D)+I(C;D|A),
+\end{equation} obtained by expanding the joint entropies. All bounds survive closure
+by continuity of their displayed coordinate functions.
+\end{proof}
+
+At \(x=y=H/2\) this gives \(z\ge p^2q^2/8\), or \(1/128\) for the fair
+bit. Two copies attain \((H/2,H/2,0)\) by giving one independent source
+symbol to each observer. This proves Conjecture 3. At a constant prior
+the segment collapses.
+
+Classical graph entropy splitting \cite{entropy,graphs} concerns complementary
+convex programs. We use those programs to identify precisely which
+entropy splits admit a single pair of independent experiments. Matveev
+and Romashchenko \cite{matveev} study stability of constrained universal
+Ingleton inequalities. Here the fixed source law is essential: a
+normalized independent block witness still satisfies universal
+homogeneous entropy inequalities. Private information design \cite{hst}
+studies independent experiments on a common state. In particular, its
+Proposition 5 implies that two independent informative binary-state
+experiments cannot exhaust the state entropy. This prior implication
+extends to the one-copy closure: if \(I(C;D)\to0\), replace \(P_{CD}\)
+by \(P_CP_D\) keeping the posterior of \(A\) at each cell (choose it
+arbitrarily on null cells). Pinsker bounds the total variation change by
+\(\sqrt{I(C;D)/2}\). Flip a suitable fraction of the overrepresented
+binary state to correct the prior, preserving observer independence. The
+additional variation is at most the first change. Conditional entropy of
+a fixed finite target is uniformly continuous in joint total variation
+independently of the conditioning alphabet, as follows by conditioning
+on the indicator in a common-part mixture. Thus a sequence reaching the
+efficient midpoint would violate the strict quantitative bound of
+\cite{hst} in the limit.
+
+\section{Efficient contact for finite
+sources}\label{efficient-contact-for-finite-sources}
+
+\subsection{Equality and finite
+realization}\label{equality-and-finite-realization}
+
+\begin{proposition}[Equality-plane contact]\label{proposition:contact}
+For every finite
+source law, all points of \(W\) on \(x+y+z=H\) have finite realizations.
+In every exact realization \(C,D\) are independent given \(A\), and
+their conditional support rectangles are pairwise disjoint. These
+conditions suffice. If \(z=0\) the rectangles tile a full product grid
+with product measure. For binary \(A\) the plane contact consists
+precisely of the two line segments on this plane where \(x=0\) or
+\(y=0\).
+\end{proposition}
+
+\begin{proof} The equality assertions for finite experiments follow
+from \eqref{eq:entropy-balance}. Conditional independence makes each state support a rectangle.
+Disjointness is exactly recovery of the state. When \(C,D\) are
+independent their positive support is the full product. Conversely
+labeling a product grid by such rectangles gives both forms of
+independence and recovery. For two states disjoint rectangles have
+disjoint projections on at least one axis. That observer determines the
+state. A full reveal to one observer and an independent erasure channel
+to the other attain every point claimed.
+
+For the closure assertion let the slack in (1) tend to zero. Replace the
+law by \(Q(a,c,d)=p_aP(c|a)P(d|a)\). Variation is at most the square
+root of half the slack. The two individual conditional entropies are
+preserved, and \(H_Q(A|CD)\to0\) by uniform continuity. Explicitly laws
+at variation \(e\) share a common component of mass \(1-e\); exposing
+its selector changes a conditional entropy by at most \(h(e)\), and
+residual conditional entropies differ by at most \(\log n\). This bounds
+the change by \(e\log n+h(e)\).
+
+Under \(Q\) take posterior vectors \(u=P(A=\cdot|C)\) and
+\(v=P(A=\cdot|D)\), with marginal laws \(\mu,\nu\). Their means are
+\(p\). Under \(\mu\otimes\nu\) the joint density with label \(a\) is
+\(k_a=u_av_a/p_a\). Thus the two individual entropies integrate ordinary
+simplex entropy, and the joint conditional entropy integrates
+\(K H((k_a/K)_a)\), \(K=\sum k_a\). The latter integrand is bounded
+continuous, including at \(K=0\) where its value is zero. Weak
+subsequential compactness gives limiting measures preserving \(p,x,y\)
+with joint conditional entropy zero. Almost every pair of support
+patterns then intersects in at most one label. Within each positive-mass
+pattern replace each marginal measure by a finite mixture on its closed
+simplex face preserving the pattern mass, mean and entropy integral.
+This follows from Carathéodory applied to the compact graph of entropy
+on the face. Supports may shrink, preserving the intersection property.
+Combining the two discrete marginals with the densities \(k_a\) gives a
+finite law with the required conditional independence and recovery.
+Equation (1) recovers the target \(z\). This proof also gives uniform
+qualitative coordinate stability: slack tending to zero forces distance
+to the finite-realization contact set to tend to zero, since the
+coordinates then lie in a bounded set.
+\end{proof}
+
+\subsection{The efficient independent
+splits}\label{the-efficient-independent-splits}
+
+For a graph \(G\) on the \(n\) source symbols let \(S(G)\) be the convex
+hull of incidence vectors of independent sets, and put \[
+g(G)=\min_{b\in S(G)}\sum_a p_a\log(1/b_a).
+\] This is Körner graph entropy. Use \(\bar G\) for the complementary
+graph.
+
+\begin{theorem}[Efficient independent splits and strict stabilization]\label{theorem:stabilization}
+The one-copy contact on \(z=0\), \(x+y=H\) consists
+exactly of the pairs \((g(G),g(\bar G))\) for which
+\(g(G)+g(\bar G)=H\). In particular there are at most \(2^{\binom n2}\)
+possible ordered splits. For every nonconstant finite source,
+\(W\subsetneq W^*\).
+\end{theorem}
+
+\begin{proof} In a rectangle tiling write \(v_a,w_a\) for the row and
+column masses of rectangle \(a\). Then \(v_aw_a=p_a\). Row label sets
+and column label sets intersect in one label. Make two labels adjacent
+if they share a column. A row label set is independent and a column
+label set is a clique. Hence \(v\in S(G)\), \(w\in S(\bar G)\). Given a
+row containing \(a\), the conditional probability of \(a\) is \(w_a\),
+so \(x=\sum p_a\log(1/w_a)\) and likewise \(y=\sum p_a\log(1/v_a)\).
+
+For any feasible pair of coverage vectors \(b,d\) choose independent
+random sets from convex decompositions in the two polytopes. Their
+intersection contains at most one vertex, so \(L=\sum b_a d_a\le1\).
+When all entries are positive, nonnegativity of divergence from the
+normalized vector \((b_ad_a/L)_a\) gives \[
+\sum_a p_a\log[p_a/(b_a d_a)]\ge-\log L\ge0 .
+\] Infinite objectives do not improve the minimum. Thus the two graph
+entropies sum to at least \(H\) and both bounds for a tiling are
+equalities. Interchanging the graph and complement absorbs the order of
+\(x,y\).
+
+Conversely choose minimizers for complementary programs attaining
+equality. They exist by compactness and have positive coordinates, since
+mixtures of all singleton sets give finite objectives. Equality implies
+\(b_a d_a=p_a\) and \(L=1\). The independent random sets intersect
+exactly once almost surely, and the intersection label has law \(p\).
+Each label defines a rectangle, giving the required split. There are
+only finitely many graphs. Block assignments of a proportion of source
+copies to one observer and the rest to the other fill the whole segment
+in closure. It has infinitely many points for \(H>0\). For \(H=0\) the
+only freedom is arbitrary shared randomness, and both regions equal the
+nonnegative \(z\) axis.
+\end{proof}
+
+In fact \(W^*\) has \(0\le x,y\le H\) and \(z\ge\max(0,H-x-y)\). For the
+lower envelope time-share the four modes revealing the source to neither
+observer, the first, the second, or both. The two triangular pieces of
+the envelope are spanned by the corresponding triples. Independent
+shared randomness supplies arbitrary excess \(z\).
+
+\subsection{Prime alphabets and independent
+factors}\label{prime-alphabets-and-independent-factors}
+
+Uniform independent factors of a uniform product source give the subset
+sums of their entropies as examples of attainable splits; a balanced
+split requires matching entropy. Rectangle tilings allow more. On a
+square grid put row and column masses \((u,v,u)\) with \(v=1/\sqrt5\),
+\(u=(1-v)/2\). Label its rows \(112\), \(352\), \(344\). Each arm is a
+rectangle of mass \(u(u+v)=1/5\) and the central cell has mass
+\(v^2=1/5\). Rotation permutes the labels and interchanges axes, so
+\(x=y=(\log5)/2\). Two nonconstant deterministic factors of a uniform
+prime-size source cannot be independent: for events of counts \(i,j\)
+strictly between zero and the prime \(l\), independence would require
+\(ij/l\) to be an integer. Thus even perfect midpoint splitting need not
+come from independent deterministic factors. Prime size alone does not
+decide midpoint contact; for two symbols only the endpoints occur. A
+uniform four-symbol source splits into two independent fair bits.
+
+Independent deterministic factors alone also fail to guarantee a
+midpoint split. Let \(A=(U,V)\) with \(U\) fair and \(V\) an independent
+Bernoulli variable of parameter \(1/100\). If independent observers
+attained the midpoint for \(A\), then both \(H(U|C)\) and \(H(U|D)\)
+would be at most \((\ln2+h(1/100))/2<0.375\). Section~\ref{the-independence-face} shows that for
+independent observers of a fair bit at least one of these entropies is
+at least \(f(1/\sqrt2)>0.427\). This excludes the midpoint, including in
+closure by the equality theorem.
+
+\subsection{A stability estimate}\label{a-stability-estimate}
+
+\begin{proposition}[Same-alphabet stability]\label{proposition:plane-stability}
+Put \(e=x+y+z-H\),
+\(p_*=\min_a p_a\), and \(L=\sqrt{2e/p_*}\). If \((n-1)L<1\), there is
+an exact equality law with the same source distribution and the same
+auxiliary alphabets at total variation distance at most
+\(\sqrt{e/2}+(n-1)L\). The exponent \(1/2\) is sharp.
+\end{proposition}
+
+\begin{proof} In the conditionally independent law \(Q\) in the
+equality proof above use the original maximum-posterior decoder. Its
+error event \(E\) under \(P\) has mass at most \(H(A|CD)\) by
+\(1-t\le-\log t\). The inequality \(\sum(\sqrt P-\sqrt Q)^2\le D(P\|Q)\)
+follows by Jensen applied to the Hellinger affinity and
+\(-\log t\ge1-t\). The norm triangle inequality on \(E\) gives
+\(Q(E)\le(\sqrt{H(A|CD)}+\sqrt{I(C;D|A)})^2\le2e\). For each pair
+\(a,b\) the overlap (sum of pointwise minima) of their class product
+laws under \(Q\) is at most \(Q(E)/p_*\): wherever the two compete at
+least the smaller weighted mass is decoded incorrectly. This overlap
+dominates the product of their separate row and column overlaps by the
+pointwise minimum inequality. Select an axis with overlap at most \(L\).
+At every observation on that axis remove the smaller class density,
+resolving ties consistently. Union these deletions over all pairs; each
+class loses at most \((n-1)L\) across its axes. Renormalize the
+surviving marginals separately and retain the original prior. The class
+rectangles are now disjoint. Their product distributions change in
+variation by at most the sum of the removed masses. Add the Pinsker
+distance between \(P\) and \(Q\) to obtain the bound.
+
+For sharpness take two conditionally independent binary-state erasure
+channels, each erasing with probability \(t\). Both symbols are missing
+with probability \(t^2\), giving \(e=t^2 H\). In every exact binary
+equality law one observer determines the state. Each observer here has
+Bayes error \(t\min(p,1-p)\), and optimal decoding error is 1-Lipschitz
+in total variation. This proves a matching exponent.
+\end{proof}
+
+\section{The midpoint across binary
+priors}\label{the-midpoint-across-binary-priors}
+
+Let \(\gamma(p)=\inf I(C;D)\) over binary states of prior \(p\) and
+observations satisfying \(H(A\mid C)=H(A\mid D)=h(p)/2\), with natural
+logarithms. The exact fair-prior midpoint calculation gives \[
+\gamma(1/2)=0.0630207119375607793096885\ldots.
+\]
+
+\begin{theorem}[Strict midpoint maximality at fairness]\label{theorem:biased}
+For
+every \(0<p<1\) with \(p\ne1/2\), \[
+\frac{\gamma(p)}{h(p)}<\frac{\gamma(1/2)}{\log 2},\qquad
+\gamma(p)<\gamma(1/2).
+\]
+\end{theorem}
+
+\subsection{Candidate upper bound for the biased
+midpoint}\label{candidate-upper-bound-for-the-biased-midpoint}
+
+By binary label symmetry take \(0<p\le1/2\). Define \(t\) by
+\(t h(p/t)=h(p)/2\) on \((p,1)\). The left side rises strictly from
+\(0\) to \(h(p)\), since its derivative in \(t\) is \(-\log(1-p/t)\). If
+independent observations have success probability \(\sqrt p\) and \(A\)
+is their AND, their conditional entropies are both
+\(\sqrt p\,h(\sqrt p)\). The identity \[
+H(A\mid C)+H(A\mid D)+I(C;D)-H(A)
+=H(A\mid C,D)+I(C;D\mid A)
+\] then shows \(t\le\sqrt p\). Hence \(1-2t+p\ge(1-\sqrt p)^2>0\). Take
+the information of the law \[
+P_{CD}=(p,t-p,t-p,1-2t+p)
+\] with \(A\) the AND. Both conditional entropies equal \(h(p)/2\).
+Writing \(w=1-2t+p\), its information and normalized information are \[
+Z(p,t)=p\log(p/t^2)+2(t-p)\log\frac{t-p}{t(1-t)}
+       +w\log\frac{w}{(1-t)^2},\qquad
+g(p)=Z(p,t(p))/h(p).
+\] Thus \(\gamma(p)/h(p)\le g(p)\). At the fair prior this is the exact
+extremizing law, so
+\(g(1/2)=\gamma(1/2)/\log 2=0.0909196685856108\ldots\).
+
+\subsection{Analytical comparison across all binary
+priors}\label{analytical-comparison-across-all-binary-priors}
+
+Put \[
+ b=\frac{1-p}{p},\qquad a=\frac{t-p}{p},\qquad u=\frac{a}{b},\qquad
+ F(x)=\log(1+x)+x\log(1+1/x).
+\] The entropy constraint is \(F(b)=2F(a)\), so \(0<a<b\) and
+\(b\ge 1\). Since \(A\) is an AND and the conditional entropies sum to
+\(H(A)\), the chain rule gives \(I(C;D)=I(C;D\mid A)\). Conditioned on
+\(A=1\), both observers are constant. Conditioned on \(A=0\), their law
+is \((0,u,u,1-2u)\). Consequently \[
+ g(p)=\frac{b\,I(u)}{F(b)},\qquad
+ I(u)=(1-2u)\log(1-2u)-2(1-u)\log(1-u).
+\]
+
+\subsection{Derivative criterion}\label{derivative-criterion}
+
+Set \[
+ U(x)=\log(1+x),\quad V(x)=x\log(1+1/x),\quad
+ M(x)=\frac{U(x)}{V(x)},\quad E(x)=\frac{xF'(x)}{F(x)}=\frac{1}{1+M(x)}.
+\] Implicit differentiation gives \(d\log a/d\log b=E(b)/E(a)\). Hence,
+with \(K(u)=uI'(u)/I(u)\), \begin{equation}\label{eq:midpoint-derivative}
+\frac{d\log g}{d\log b}
+ =1-E(b)+K(u)\left(\frac{E(b)}{E(a)}-1\right)
+ =\frac{M(b)}{1+M(b)}
+ \left[1-K(u)\left(1-\frac{M(a)}{M(b)}\right)\right].
+\end{equation}
+
+For \(s=1/(1+x)\), define \[
+ r(s)=1-\frac{s}{-\log(1-s)}=1-\int_0^1(1-s)^v\,dv.
+\] This function is strictly convex and extends continuously with
+\(r(0)=0\), \(r(1)=1\). Direct differentiation gives \begin{equation}\label{eq:elasticities}
+\frac{d\log V(x)}{d\log x}=r(s),\qquad
+ \frac{d\log M(x)}{d\log x}=1-r(s)-r(1-s).
+\end{equation} The last derivative is positive by strict convexity. As a function of
+\(\log x\) it is even and decreases with \(|\log x|\), since the
+symmetric strictly convex sum \(r(s)+r(1-s)\) increases away from
+\(s=1/2\). In particular \(M\) is increasing and \(E\) is decreasing.
+Since \(a<b\), this gives \(d\log u/d\log b=E(b)/E(a)-1<0\). At \(b=1\),
+the solution of \(F(a)=\log 2\) has \(a<3/10\). Indeed,
+\(F(3/10)>\log 2\) follows from \(13^{13}>2^{10}3^3 10^{10}\). Thus
+throughout the proof \(0<u<3/10\), which also verifies that the AND
+table above has positive final cell.
+
+\subsection{\texorpdfstring{When the interval from \(a\) to \(b\)
+contains
+\(1\)}{When the interval from a to b contains 1}}\label{when-the-interval-from-a-to-b-contains-1}
+
+If \(a\le 1\le b\), integrate \eqref{eq:elasticities} from \(\log a\) to \(\log b\). The
+integrals over the two sides of zero sum to at least the integral from
+zero to \(\log(b/a)\), by evenness and decrease to the right of zero.
+Since \(M(x)M(1/x)=1\), this gives \begin{equation}\label{eq:split-elasticity}
+\frac{M(a)}{M(b)}\le M(u).
+\end{equation} We next prove that for \(0<u\le 3/10\), \begin{equation}\label{eq:midpoint-bounds}
+M(u)<\frac{3}{8}+\frac{3u}{4},\qquad
+ K(u)\ge 2+\frac{u}{1-u}+\frac{u^2}{3(1-u)^3}.
+\end{equation}
+
+For the first estimate write \(L=\log(1+1/u)\). The integral of the
+convex function \(v\mapsto 1/(1+v)\) on \([0,u]\) is bounded below by
+the midpoint rule and above by the trapezoid rule. These bounds give \[
+ \frac{2u}{2+u}\le\log(1+u)\le\frac{u(2+u)}{2(1+u)}.
+\] Therefore \begin{equation}\label{eq:M-derivative}
+M'(u)=\frac{1+M(u)-(1+u)\log(1+u)/u}{u(1+u)L}
+ \ge\frac{2}{u(1+u)(2+u)L^2}-\frac{1}{2(1+u)L}.
+\end{equation} The product \((1+u)L\) decreases because its derivative is
+\(L-1/u<0\). The product \(u(1+u)(2+u)L^2\) increases on \((0,3/10]\).
+Its logarithmic derivative with respect to \(\log u\) is \[
+ 1+\frac{u}{1+u}+\frac{u}{2+u}-\frac{2}{(1+u)L}.
+\] For \(u\le 1/5\), one has \((1+u)L\ge (6/5)\log 6>2\). For
+\(1/5\le u\le 3/10\), one has \((1+u)L>19/10\) and \(1+u/(1+u)\ge 7/6\).
+Both comparisons give strict positivity.
+
+Both terms on the right of \eqref{eq:M-derivative} therefore decrease with \(u\). At
+\(u=3/10\), use \begin{equation}\label{eq:log-bounds}
+\frac{293}{200}<\log(13/3)<\frac{147}{100},\qquad
+ \log(13/10)<\frac{263}{1000}.
+\end{equation} In \eqref{eq:M-derivative}, the rational lower bound at \(3/10\) is \[
+ \frac{2}{(3/10)(13/10)(23/10)(147/100)^2}
+ -\frac{1}{2(13/10)(293/200)}
+ =\frac{4368979000}{5679298989}>\frac34.
+\] Also \(M(3/10)<3/5\) by \eqref{eq:log-bounds}. Integrating the derivative bound
+backward from \(3/10\) proves the first inequality of \eqref{eq:midpoint-bounds}.
+
+For the second estimate, the mixed difference of \(z\log z\) gives \[
+ I(u)=u^2\int_0^1\int_0^1 \frac{dx\,dy}{1-u(x+y)}
+      =\frac{u^2}{1-u}J(c),\qquad c=\frac{u}{1-u},
+\] where \(J(c)=\mathbb E[(1-cY)^{-1}]\) and \(Y\) is the sum of two
+independent uniform \([0,1]\) variables minus \(1\). The variable \(Y\)
+is symmetric, lies in \([-1,1]\) and satisfies \(\mathbb E Y^2=1/6\).
+Put \(T=(1-c^2Y^2)^{-1}\). Then \(J(c)=\mathbb ET\) by symmetry, and \[
+ cJ'(c)=2\mathbb E(T^2-T)\ge 2J(c)(J(c)-1),\qquad
+ J(c)-1\ge c^2/6.
+\] Logarithmic differentiation of the integral formula for \(I\) gives
+the second bound in \eqref{eq:midpoint-bounds}. Combining the two bounds gives
+\(K(u)(1-M(u))>1\). In fact \[
+ 24(1-u)^3\left[
+ \left(2+\frac{u}{1-u}+\frac{u^2}{3(1-u)^3}\right)
+ \left(\frac58-\frac{3u}{4}\right)-1\right]
+ =(3u-2)(6u^3-19u^2+15u-3)>0.
+\] The cubic increases on \([0,3/10]\) because its derivative is at
+least \(15-38(3/10)>0\) there. Its value at \(3/10\) is \(-6/125\). This
+proves the sign in \eqref{eq:midpoint-derivative} when \(a\le 1\).
+
+\subsection{\texorpdfstring{When
+\(a\ge 1\)}{When a\textbackslash ge 1}}\label{when-age-1}
+
+Here we prove \(M(a)/M(b)<1/2\). Let \(R(x)=M(x)/F(x)=1/V(x)-1/F(x)\).
+Then \begin{equation}\label{eq:R-derivative}
+x R'(x)=\frac{E(x)^2-r(s)}{V(x)},\qquad s=\frac{1}{1+x}.
+\end{equation} On \(x\ge 1\), the ratio \(E(x)^2/r(s)\) increases strictly. To see
+this, note that \(E(x)\le 1/2\) by \eqref{eq:elasticities} and \(M(1)=1\). As \(x\)
+increases, \(r(s)=1-[x/(1+x)]/V(x)\) satisfies
+\(dr/d\log x=-(1-r)(s-r)\). It follows that \[
+ \frac{d}{d\log x}\log\frac{E(x)^2}{r(s)}
+ =3r-1-s+\frac{s}{r}-2E(x)
+ \ge 3r-2-s+\frac{s}{r}.
+\] For \(0<s\le 1/2\) one has \(r(s)\le 2s/(4-s)\). Equivalently, \[
+ -\log(1-s)\le \frac{s(4-s)}{4-3s},
+\] which follows from equality at zero and the nonnegative derivative
+difference \(s^2(2-3s)/[(1-s)(4-3s)^2]\). For \(0<r\le 2s/(4-s)\) the
+expression \(3r-2-s+s/r\) decreases with \(r\), since \(12s<(4-s)^2\).
+At \(r=2s/(4-s)\) it equals \(3s^2/[2(4-s)]>0\). This proves the strict
+increase claimed above.
+
+Thus the sign of \(R'\) can change only from negative to positive.
+Moreover, \(R(5)>R(1)\). For this last comparison,
+\(U(5)>179/100\) and \(V(5)<137/150\) imply \[
+ R(5)=\frac{U(5)}{V(5)(U(5)+V(5))}
+ >\frac{179/100}{(137/150)(179/100+137/150)}
+ >\frac{50}{69}>R(1).
+\] It follows that \(R(a)<R(b)\) whenever \(1\le a<b\) and \(b>5\). In
+the present case \(F(b)=2F(a)\ge 2F(1)>F(5)\), where the last
+inequality follows from \(16\cdot 5^5>6^6\). Hence \(b>5\) and \[
+ \frac{M(a)}{M(b)}=\frac{F(a)R(a)}{F(b)R(b)}<\frac12.
+\] The second bound in \eqref{eq:midpoint-bounds} gives \(K(u)>2\), so \eqref{eq:midpoint-derivative} is again
+strictly negative.
+
+\subsection{Logarithm bounds and
+conclusion}\label{logarithm-bounds-and-conclusion}
+
+For the rational logarithm bounds used above, the first three terms of
+\[
+ \log 2=2\sum_{k\ge 0}\frac{(1/3)^{2k+1}}{2k+1}
+\] give \(\log 2>693/1000\). Bounding the remaining tail by a geometric
+series gives \(\log 2<694/1000\). The first two and first three
+alternating terms for \(\log(13/12)\) give
+\(79/1000<\log(13/12)<81/1000\). Combining these proves the bounds for
+\(\log(13/3)=2\log 2+\log(13/12)\) in \eqref{eq:log-bounds}. The first five alternating
+terms for \(\log(13/10)\) give the bound in \eqref{eq:log-bounds}. The first three
+alternating terms for \(5\log(6/5)\) give \(V(5)<137/150\). Finally,
+the first two odd terms of
+\(\log(3/2)=2\sum_{k\ge 0}(1/5)^{2k+1}/(2k+1)\) give
+\(\log(3/2)>404/1000\), so \(\log 6=2\log 2+\log(3/2)>179/100\).
+
+Equation \eqref{eq:midpoint-derivative} proves that \(g\) decreases strictly with \(b\) and
+therefore increases strictly with \(p\). The symmetric AND law attains
+the exact fair midpoint and supplies an admissible upper bound at every
+other prior. The strict monotonicity proved here concerns that upper
+bound. The true biased optimum is used only through the upper-bound
+comparison. Since \(h(p)<\log 2\) at a biased prior and the binary
+labels may be interchanged, both midpoint inequalities follow.
+
+Theorem~\ref{theorem:rare} below gives \(\gamma(p)\sim p/e\) as \(p\downarrow0\). State
+reflection gives the corresponding limit at the opposite deterministic
+prior, and the normalized midpoint cost tends to zero at both. As
+\(p\to1/2\), finite-alphabet compression and compactness bound the lower
+limit by \(\gamma(1/2)\) from below: any sequence of optimizers with
+priors tending to fairness has a convergent subsequence with fair
+midpoint entropies. The continuous AND upper bound gives the reverse
+upper-limit inequality. Thus the true midpoint gap tends to its exact
+fair value.
+
+\section{The rare-source cost}\label{the-rare-source-cost}
+
+For \(0<p<1\) and \(0\le\theta\le1\), define \(\gamma_\theta(p)\) as the
+infimum of \(I(C;D)\) over all finite auxiliary experiments satisfying
+the exact split \(H(A\mid C)=\theta h(p)\),
+\(H(A\mid D)=(1-\theta)h(p)\) for \(A\sim\operatorname{Bernoulli}(p)\).
+The alphabet sizes may depend on \(p,\theta\). Write \(L=\log(1/p)\).
+
+\begin{theorem}[Uniform rare-source asymptotic]\label{theorem:rare}
+As
+\(p\downarrow0\), \[
+ \sup_{\theta\in[0,1]}
+ \left|\frac{\gamma_\theta(p)}p-\min\{h(\theta),1/e\}\right|
+ =O\!\left(\frac{\log L}{\sqrt L}\right).
+\] The error is additive. In particular this bound makes no relative
+assertion along moving endpoint splits with \(h(\theta)\to0\).
+\end{theorem}
+
+For each fixed \(0\le\theta\le1\) this is the exact leading-order law.
+At \(\theta=0,1\) the cost is zero for every \(p\). Interchanging the
+two states gives the corresponding limit as the source parameter tends
+to one. The two limiting thresholds are the unique solution
+\(\theta_*\in(0,1/2)\) of \(h(\theta_*)=1/e\) and its reflection
+\(1-\theta_*\). Numerically \(\theta_*\approx0.1204795840\). Strict
+increase of \(h\) on \((0,1/2)\) proves uniqueness. The AND witness
+attains the first-order value where \(h(\theta)\ge1/e\), and the OR
+witness does so where \(h(\theta)\le1/e\).
+
+\subsection{Rare-class likelihood
+identities}\label{rare-class-likelihood-identities}
+
+\begin{proof}[Proof of Theorem~\ref{theorem:rare}]
+
+Let \(P_1=P_{CD\mid A=1}\), \(q=P(A=1\mid C)\), \(q_D=P(A=1\mid D)\),
+\(w=P(A=1\mid C,D)\), and put \[
+  X=\log(q/p)/L,\qquad Y=\log(q_D/p)/L,\qquad
+  \ell=\frac{P_{CD}}{P_C P_D},\qquad
+  j=\frac{P_1}{P_{C\mid 1}P_{D\mid 1}}.
+\] The ratios and posteriors in these formulas are positive almost
+surely under \(P_1\).
+
+Let \(z=I(C;D)\), \(J=I(C;D\mid A=1)\), \(U=\mathbb E_1[-\log w]\),
+\(\phi(v)=v-1+e^{-v}\), and \(\psi(v)=-(1-v)\log(1-v)/v\), with the
+continuous endpoint definitions. From the exact split, \[
+ z=H(A\mid C,D)+pJ+(1-p)I(C;D\mid A=0).
+\] Consequently \(J,U\le z/p\). The posterior identities give
+\(\ell=(q q_D/p)j/w\), and the divergence representation gives
+\(\mathbb E_1\phi(\log\ell)\le z/p\): the integrand is nonnegative and
+integrating it against \(P_{CD}\) yields \(z-P_CP_D(\ell=0)\). The
+negative logarithmic tail of \(j\) satisfies
+\(P_1(j<e^{-t})\le e^{-t}\). Thus \(\mathbb E_1|\log j|\le J+2\) and
+\(\mathbb E_1|\log\ell|\le1+z/p\), by \(|v|\le1+\phi(v)\).
+
+These estimates apply to every admissible law. In particular the exact
+entropy constraints imply \[
+ \mathbb E_1[-\log q]+\mathbb E_1\psi(q)=\theta h(p)/p,
+ \qquad
+ \mathbb E_1[-\log q_D]+\mathbb E_1\psi(q_D)=(1-\theta)h(p)/p .
+\] Averaging the likelihood identity therefore gives \[
+ \mathbb E_1\log\ell=J+U+\mathbb E_1[\psi(q)+\psi(q_D)]-\psi(p).
+\] By calibration, \(P_1(q<pe^{-t})\le e^{-t}\) for \(t\ge0\), and the
+same holds for \(q_D\). Hence \(\mathbb E_1 X_-\le1/L\) and
+\(\mathbb E_1 Y_-\le1/L\). Both exponents are bounded above by one.
+
+\subsection{Lower bound}\label{lower-bound}
+
+It suffices to consider a law with \(z/p\le1\), since the desired
+constant is at most \(1/e\). In particular \[
+ \mathbb E_1|\log\ell|\le2,\quad
+ \mathbb E_1|\log j|\le3,\quad U\le1,\quad
+ \mathbb E_1 X_-+\mathbb E_1Y_-\le2/L.
+\] Let \(\bar X,\bar Y\) be the exponents clipped to \([0,1]\). Set
+\(U_0=\bar X\), \(V_0=1-\bar Y\). The likelihood identity and the two
+entropy equations yield \[
+ \mathbb E_1|U_0-V_0|\le8/L,\qquad
+ |\mathbb E_1U_0-(1-\theta)|\le 2/L .
+\] Indeed \(\log\ell=L(X+Y-1)+\log j-\log w\); the expectation bound
+follows from
+\(\mathbb E_1 X=1-\theta+(\mathbb E_1\psi(q)-\theta\psi(p))/L\).
+
+Choose \(0<\delta<1/4\). For a threshold \(s\in[\delta,2\delta]\),
+quantize \(U_0,V_0\) at \(s,1-s\) into three bins. For a uniform
+threshold \(s\), two fixed numbers fall in different bins with
+probability at most \(2|U_0-V_0|/\delta\). Averaging first in \(P_1\),
+then over the threshold, gives a choice of \(s\) for which the mismatch
+probability is at most \(\eta=16/(L\delta)\). Assume \(\eta<1/2\). Let
+\(a,b\) be the upper and lower bin probabilities of \(U_0\), and let
+\(S=a+b\). Data processing and the finite-alphabet conditional-entropy
+bound for a decoder with error \(\eta\) give \[
+ J \ \ge\ H(a,b,1-S)-F,\qquad F=h(\eta)+\eta\log 2 .
+\] This follows by exposing the mismatch indicator; a mismatch leaves at
+most two incorrect bins. From the mean constraints, \[
+ a\le (1-\theta+2/L)/(1-2\delta),\qquad
+ b\le(\theta+2/L)/(1-2\delta).
+\] The complement of the upper bin for \(U_0\) has \(q\le p^\delta\).
+The complement of the lower bin for \(V_0\) analogously has
+\(q_D\le p^\delta\). Using the mismatch probability and
+\(\psi(v)\ge1-v\), we obtain \[
+ \mathbb E_1(\psi(q)+\psi(q_D))\ge 2-S-\eta-2p^\delta .
+\]
+
+When \(S\ge1/2\), each of the three bin weights is at most \[
+ k=\min\!\left(1,\max(\theta,1-\theta)+d\right),
+ \qquad d=\frac{2\delta+2/L}{1-2\delta}.
+\] The vector \((k,1-k,0)\) majorizes the bin weights. For \(d\le1/2\),
+binary entropy continuity, obtained by coupling two Bernoulli variables
+with mismatch probability equal to the difference of their parameters,
+gives \(H(a,b,1-S)\ge h(\theta)-h(d)\). Therefore
+\(z/p\ge h(\theta)-h(d)-F\).
+
+When \(S<1/2\), \(H(a,b,1-S)\ge h(S)\ge S\). Using
+\(\mathbb E_1\log\ell=J+U+\mathbb E_1(\psi(q)+\psi(q_D))-\psi(p)\) and
+\(U\ge0,\ \psi(p)\le1\) gives \[
+ \mathbb E_1\log\ell\ge1-E,\qquad E=F+\eta+2p^\delta.
+\] For \(E<1\), Jensen and \(0\le\phi'(x)\le1\) on \([0,1]\) imply
+\(z/p\ge1/e-E\). Together the cases give the explicit additive lower
+error \(\max(h(d)+F,E)\). Choosing \(\delta=L^{-1/2}\) for large \(L\)
+proves the bound claimed, uniformly in the split and in the two alphabet
+sizes. The proof applies directly to each admissible law. Taking the
+infimum introduces no exchange of limits.
+
+\subsection{Upper bound}\label{upper-bound}
+
+For completeness, here are quantitative estimates for both exact-split
+constructions. With the AND experiment, choose \(t_C,t_D\) as the roots
+of \(t_C h(p/t_C)=\theta h(p)\) and \(t_D h(p/t_D)=(1-\theta)h(p)\). For
+a fixed interval \(\theta\in[\varepsilon,1-\varepsilon]\),
+\(p/t_C,p/t_D\to0\) uniformly: the ratio equation has right-hand side at
+least \(\varepsilon L\) and its left-hand side \(h(q)/q\) is bounded
+when \(q\) stays away from zero. Expanding that ratio then gives
+uniformly \[
+ t_C=e^{\theta-1}p^{1-\theta}(1+O_\varepsilon(p^\varepsilon)),\qquad
+ t_D=e^{-\theta}p^\theta(1+O_\varepsilon(p^\varepsilon)).
+\] For example \(\log(t_C/p)=\theta L+\theta\psi(p)-\psi(p/t_C)\);
+boundedness of \(\psi\) first gives \(p/t_C=O(p^\varepsilon)\), and
+\(\psi(v)=1+O(v)\) proves the displayed remainder. The table has
+joint-success probability \(p\) and both marginals \(t_C,t_D\), so
+\(A=C\land D\) realizes the constraints. For small \(p\), all cells are
+nonnegative because \(t_C,t_D>p\) and \(t_C+t_D\to0\) uniformly. Write
+\(D_0=p-t_Ct_D\). The off-diagonal terms in the KL expression are
+\(-2D_0+O_\varepsilon(p^{1+\varepsilon})\), the failure cell contributes
+\(D_0+O_\varepsilon(p^2)\), and the success cell contributes
+\(p(1+O_\varepsilon(p^\varepsilon))\). These are Taylor expansions of
+\((m+d)\log(1+d/m)\) around product-cell mass \(m\): the off-diagonal
+masses are at least a constant times \(p^{1-\varepsilon}\) and the
+failure mass tends to one. Therefore
+\(z/p\le1/e+O_\varepsilon(p^\varepsilon)\).
+
+For the OR experiment, let the rare-state flag probabilities \(f,g\)
+solve \(h(pf)-ph(f)=(1-\theta)h(p)\) and its \(\theta\) counterpart. The
+function \(K(u)=h(pu)-ph(u)\) is continuous, strictly increasing and
+strictly convex on \([0,1]\): its first derivative is
+\(p\log((1-pu)/(p(1-u)))>0\) and its second is
+\(p(1-p)/((1-u)(1-pu))>0\). Its endpoint values are zero and \(h(p)\).
+Thus \(f\ge1-\theta\), \(g\ge\theta\), and \(\sigma=f+g-1>0\) in the
+interior. Given the rare state, couple the flags with overlap
+\(\sigma\); given the common state, set both flags to zero. This
+realizes the entropy constraints exactly.
+
+Uniformly in \(u\in[0,1]\), \(K(u)/p=uL+u+(1-u)\log(1-u)+O(p)\). The
+root equations imply \(f=1-\theta+O(1/L)\), \(g=\theta+O(1/L)\). Their
+sum and the continuity modulus \(O(\epsilon\log(1/\epsilon))\) of
+\(u\log u\) on \([0,1]\) give \[
+ L\sigma=h(\theta)+O(\log L/L)
+\] uniformly. For the joint-success term, \(\sigma\le\min(f,g)\) and
+\(\max(f,g)\ge1/2\) give the upper bound \(p\sigma(L+\log 2)\). For each
+off-diagonal cell its excess over product is \(p^2fg-p\sigma\); the
+positive KL contribution is at most \(2p^2fg\) for small \(p\), by
+\(\log(1+u)\le u\) and the fact that the actual off-diagonal mass is
+\(\le pf\) or \(\le pg\) while the corresponding product mass is
+\(\ge(1-p)pf\) or \(\ge(1-p)pg\). The failure cell has excess
+\(p\sigma-p^2fg\), so its positive contribution is \(O(p\sigma)\). Hence
+\(z/p\le h(\theta)+O(\log L/L)\), uniformly. At the exact endpoints one
+observer reveals the state and the other is constant, with zero cost.
+
+Use the OR bound wherever \(h(\theta)\le1/e\). The set
+\(h(\theta)\ge1/e\) is a compact subinterval of \((0,1)\), so the AND
+bound is uniform there. This proves the upper side and completes the
+proof of Theorem~\ref{theorem:rare}. \end{proof}
+
+\section{Asymptotically optimal rare-source
+experiments}\label{asymptotically-optimal-rare-source-experiments}
+
+Let \(A\) have rare-state probability \(p\). Suppose \(C,D\) have finite
+alphabets, possibly depending on \(p\), and \[
+  H(A\mid C)=\theta_p h(p),\qquad H(A\mid D)=(1-\theta_p)h(p),
+  \qquad \theta_p\longrightarrow\theta\in(0,1).
+\]
+
+\begin{theorem}[Optimal rare-state posterior profiles]\label{theorem:profiles}
+Assume
+\(I(C;D)/p\to \min(h(\theta),1/e)\). The weak limit of the rare-class
+law of \((X,Y)\), or its possible subsequential limits at a transition,
+is as follows.
+\begin{itemize}
+\item If \(h(\theta)>1/e\), it is the point mass at
+\((1-\theta,\theta)\).
+\item If \(h(\theta)<1/e\), it gives mass
+\(1-\theta\) to \((1,0)\) and mass \(\theta\) to \((0,1)\).
+\item If
+\(h(\theta)=1/e\), every subsequential limit is one of those two laws.
+For fixed \(\theta\) at either transition, both occur.
+\end{itemize}
+
+In the first case, and along every central-profile subsequence at a
+transition, \[
+ I(C;D\mid A=1)\to0,\quad
+ \mathbb E_1[-\log w]\to0,\quad
+ \log(q q_D/p)\longrightarrow 1\text{ in }L^1(P_1).
+\] In the second case, and along every endpoint-profile subsequence at a
+transition, \[
+ I(C;D\mid A=1)\to h(\theta),\quad
+ H(A\mid C,D)/p\to0,\quad I(C;D\mid A=0)/p\to0 .
+\]
+
+On the central profile the normalized joint conditional entropy tends to
+zero and \(I(C;D\mid A=0)/p\to1/e\).
+\end{theorem}
+
+\begin{proof} Use the rare-class posterior notation from Section~\ref{the-rare-source-cost},
+with \(\theta_p\) in place of \(\theta\) in the likelihood and entropy
+equations. The bounded-cost hypothesis gives bounded rare expectations
+of \(|\log\ell|\), \(|\log j|\) and \(-\log w\). Therefore \(X+Y-1\to0\)
+in rare-class \(L^1\). The entropy equations give
+\(\mathbb E_1X\to1-\theta\), \(\mathbb E_1Y\to\theta\). The
+negative-part calibration bounds permit clipping to \([0,1]\) with
+\(L^1\) error tending to zero. Compactness and preservation of the means
+under weak convergence in the clipped domain imply that every weak
+subsequential limit has the form \((X_*,1-X_*)\) with
+\(\mathbb E X_*=1-\theta\).
+
+Fix any subsequence with such a limit. Write \(a=P(X_*=1)\),
+\(b=P(X_*=0)\), \(s=a+b\), \(m=\max(\theta,1-\theta)\). Quantize the two
+exponents using reflected continuity cutpoints and use data processing
+on \(J\), then send the cutpoints to the endpoints. The limiting bins
+agree after reversal, so \[
+ \liminf J\ge H(a,b,1-s).
+\] The argument uses fixed finite bins after taking the subsequence, so
+it imposes no bound on how the alphabets grow. A rare posterior with
+exponent \(\le1-\delta\) is \(\le p^\delta\), where \(\psi\) tends
+uniformly to one. Hence \(\liminf\mathbb E_1(\psi(q)+\psi(q_D))\ge2-s\).
+Apply the rare-class expectation identity from Section~\ref{the-rare-source-cost}.
+
+If \(s\le1/2\), the three-point entropy is at least \(h(s)\). For
+\(0<s\le1/2\) strict concavity gives \(h(s)\ge 2(\log 2)s>s\). Thus
+\(\liminf\mathbb E_1\log\ell\ge1+h(s)-s>1\) for \(s>0\). Jensen and
+strict increase of \(\phi\) on the positive half-line imply a limiting
+cost strictly above \(1/e\), which is incompatible with optimality. When
+\(s=0\) the expectation of the two \(\psi\)'s tends to two. Jensen now
+gives limiting cost at least \(1/e\) and forces \(J+U\to0\) whenever the
+sequence is optimal. Pinsker, applied to the rare conditional pair and
+its product of rare marginals, passes independence to the limiting
+exponent pair. Independence and \(Y_*=1-X_*\) imply
+\(\operatorname{Var}(X_*)=0\). The mean fixes the central profile.
+
+For that profile, \(\mathbb E_1\log\ell\to1\). The nonnegative
+divergence bound and Jensen squeeze
+\(\mathbb E_1\phi(\log\ell)\to\phi(1)\). Subtract the tangent to
+\(\phi\) at one. Its remainder is strictly positive away from one and
+grows at least linearly as \(|v|\to\infty\). The vanishing expected
+remainder implies \(\mathbb E_1|\log\ell-1|\to0\), by bounding \(|v-1|\)
+by a small fixed tolerance plus a constant times the remainder outside
+that tolerance. Also \[
+ \mathbb E_1|\log j|
+ =J+2\int_{\{j<1\}}(-j\log j)\,d(P_{C\mid1}P_{D\mid1})
+ \le J+2\|P_1-P_{C\mid1}P_{D\mid1}\|_{\rm TV}\to0.
+\] Here \(-u\log u\le1-u\) for \(u\le1\). The likelihood identity proves
+the claimed convergence of \(\log(q q_D/p)\). Also, \(w\to1\) in rare
+probability because \(U\to0\). The identity
+\(H(A\mid C,D)/p=U+\mathbb E_1\psi(w)\) gives normalized joint
+conditional entropy tending to zero. By the split identity
+\(I(C;D\mid A=0)/p\to1/e\) on this profile.
+
+If \(s>1/2\), then \(a\le1-\theta,\ b\le\theta,\ 1-s<1/2\), so
+\((m,1-m,0)\) majorizes \((a,b,1-s)\). The cost is at least
+\(h(\theta)\) since \(z/p\ge J\). If this is compatible with optimality,
+then \(h(\theta)\le1/e<\log 2\), so \(m>1/2\). Equality in strict Schur
+concavity forces a permutation of \((m,1-m,0)\). The mass \(m\) cannot
+be the interior mass \(1-s\). It must be the endpoint corresponding to
+the larger entropy-scale mean, which is then saturated. Nonnegativity of
+the other scale forces the rest of the mass to be at the opposite
+endpoint. Finally \(J\to h(\theta)\) by the lower bound and
+\(J\le z/p\), and the exact split identity forces both nonnegative
+remainder terms to vanish after division by \(p\).
+
+These alternatives cover every subsequence and both tie cases. In the
+AND experiment under the rare class both outputs are successes, with
+posteriors \(p/t_C,p/t_D\), whose exponents tend to \(1-\theta,\theta\).
+In the OR experiment a flag alone identifies the rare class exactly. On
+a rare single-flag cell the other observer's no-flag posterior is
+\(p(1-g)/(1-pg)\), or its \(f\) analogue, with exponent tending to zero.
+The double-flag fraction tends to zero. Thus the OR exponents tend to
+the endpoint law. Both witnesses attain the first-order cost at a fixed
+transition.
+\end{proof}
+
+The classification concerns rare-class posterior exponents. It leaves
+the limiting conditional probabilities within an exponent, and
+finite-\(p\) uniqueness of optimal auxiliary experiments, open.
+
+\appendix
+\section{A fixed one-sided binary
+channel}\label{appendix-a.-a-fixed-one-sided-binary-channel}
+
+Fix \(0<p<1\) and a binary experiment \(C\) with \(A\le C\) almost
+surely and \(P(C=1)=b\in[p,1]\). Let \(D\) be any finite experiment. Set
+\(q=P(A=1\mid D)\), \(t=P(C=1\mid D)\) and \(y=H(A\mid D)\). Feasible
+posterior pairs obey \(0\le q\le t\le1\), \(\mathbb E q=p\),
+\(\mathbb E t=b\) and \(\mathbb E h(q)=y\). Conversely any finite
+mixture of such pairs lifts to the fixed \((A,C)\) law by probabilities
+\(q,t-q,1-t\) at \((1,1),(0,1),(0,0)\).
+
+\begin{proposition}[Fixed one-sided experiment]\label{proposition:fixed}
+For \(p<b<1\) and \(y_0=p h(b)/b\), the
+minimum is zero at \(y\ge y_0\). At \(0\le y\le y_0\), determine
+\(Q\in[b,1]\) by \(p h(Q)/Q=y\) and put \(\alpha=p/Q\),
+\(l=(b-p)/(1-\alpha)\). The minimum is \[
+ h(b)-(1-\alpha)h(l)-\alpha h(Q).
+\] A binary \(D\) realizes it by the pairs \((Q,Q)\) and \((0,l)\) with
+weights \(\alpha\) and \(1-\alpha\). For \(0<y<y_0\) these are the only
+posterior types of any optimizer.
+\end{proposition}
+
+\begin{proof} The map \(Q\mapsto p h(Q)/Q\) is continuous and strictly
+decreasing from \(y_0\) to zero. For \(0<l<Q<1\), set \(s=h'(l)\) and
+\(G(q)=\max_{t\ge q}[h(t)-st]\). Strict concavity gives \(G(q)=h(l)-sl\)
+for \(q\le l\) and \(G(q)=h(q)-sq\) for \(q\ge l\). Put
+\(\mu=1-\log(1-l)/\log(1-Q)\in(0,1)\) and \(k=(1-\mu)h'(Q)-s\). For
+\(q\ge l\), \[
+ G(q)-\mu h(q)-kq=(1-\mu)[h(q)-h'(Q)q].
+\] Its maximum is at \(Q\) and equals \(-(1-\mu)\log(1-Q)=G(0)\). On
+\([0,l]\) the same left side is convex, with maximum at an endpoint. At
+zero it equals \(G(0)\), and at \(l\) it is strictly below \(G(0)\) by
+the other branch. Thus averaging gives
+\(\mathbb E h(t)\le sb+G(0)+\mu y+kp\), with equality exactly at the
+indicated posterior pairs. Since \(I(C;D)=h(b)-\mathbb E h(t)\), this
+proves the interior result.
+
+For \(Q=b\) one has \(l=b\) and \(t\) is constant. For \(y\ge y_0\),
+mixtures of the two distributions of \(q\) supported on \(\{0,b\}\) and
+on \(\{p\}\), each with mean \(p\), attain the range while keeping
+\(t=b\). If \(y=0\), \(q=A\) is binary, and conditional Jensen optimizes
+\(t\) on both values of \(q\), giving the stated endpoint. If \(b=p\),
+\(C=A\) and the cost is \(h(p)-y\). If \(b=1\), the cost is zero.
+\end{proof}
+
+\section{A quantitative fair-midpoint
+certificate}\label{appendix-b.-a-quantitative-fair-midpoint-certificate}
+
+\subsection{Independent certificate at the
+midpoint}\label{b.1-independent-certificate-at-the-midpoint}
+
+\begin{proposition}[Certified midpoint majorant]\label{proposition:certified-midpoint}
+Put \(r=\ln2\). Let \(p\) be the unique
+root in \((1/4,1/2)\) of \(h(p)-h(2p)/2=r/2\). Define
+\(t=(1/2-p)/(1-p)\) and \[
+R_*=(2p-1/2,\ 1/2-p,\ 1/2-p,\ 1/2),\qquad
+M_*=(p^2,p(1-p),p(1-p),(1-p)^2).
+\] For any finite \(C,D\) with \(H(A|C)=H(A|D)=r/2\) and fair \(A\), \[
+I(C;D)\ge \gamma_*=D(R_*\|M_*)=0.063020711937560779309688521589\ldots .
+\] The four-atom construction attains equality. Increasing auxiliary
+alphabet sizes cannot improve it. Up to the common interchange of the
+state's labels, every attained extremizer has the same two posterior
+experiments, with arbitrary independent local refinements of their
+symbols.
+\end{proposition}
+
+\textbf{Construction.} Give the two observers binary outputs with joint
+table \(R_*\) in order \(11,10,01,00\), and put \(A=0\) exactly at cell
+\(00\). The marginal \(P(A=1)=1/2\), and the two individual information
+gains are \(h(p)-h(2p)/2\). Each posterior takes the values \(1,t\) with
+probabilities \(p,1-p\). The root equation is strictly increasing in
+\(p\) because \(h'(p)>h'(2p)\). Relabeling maps this construction to the
+four-atom table of \cite{cc}.
+
+\begin{proof}[Certificate proof] Write \(q=P(A=1|C)\), \(v=P(A=1|D)\), and
+use \(M=P_C\otimes P_D\), \(R=P_{CD}\). Set \(F(q)=1-h(q)/r\),
+\(u=2q-1\), \(w=2v-1\), \(a=F(q)\), \(b=F(v)\). Under \(M\) the two
+posteriors are independent. Their signed means are zero and their
+expected entropy deficits are \(1/2\). Fix \(d=1/10\) and define the two
+class scores \[
+T_i=2 P(i|q)P(i|v)
+  \exp\{d[u(i-q)+w(i-v)]\},\quad i=0,1,
+\] where \(P(1|q)=q\). Put \(T=\max_i T_i\) and \(K=T^s\exp[c(a+b-1)]\).
+Use the unique real solution \((k,s,c)\) to the three equations \[
+\log (R_*/M_*)_{ij}=k+s\log T(q_i,q_j)+c[F(q_i)+F(q_j)-1],
+\quad (q_i,q_j)=(1,1),(t,1),(t,t).
+\] The accompanying interval computation encloses the nonsingular solve,
+with \(s\simeq0.611142\) and \(c\simeq0.0164364\). At each of the
+witness cells the maximizing class is its actual label. Indeed, away
+from zero denominators the sign of \(\log(T_1/T_0)\) equals the sign of
+\(q+v-1\): both \(\log(qv/[(1-q)(1-v)])\) and \(2d(q+v-1)\) have that
+sign. The boundary follows directly.
+
+For any joint law at the midpoint, \(\mathbb E\log T_A=r-x-y=0\), since
+the terms \(u(A-q)\) and \(w(A-v)\) have mean zero by posterior
+calibration. The deficit correction also averages to zero. Hence
+\(\mathbb E_R\log K\ge0\). Gibbs' inequality against the probability
+measure proportional to \(K\,dM\) gives \[
+I(C;D)\ge \mathbb E_R\log K-\log\mathbb E_M K\ge-\log\mathbb E_M K.
+\] An impossible posterior pair of zero kernel cannot have positive mass
+under \(R\). Averaging the three matching equations under the witness
+shows \(k=D(R_*\|M_*)\).
+
+It remains to bound \(\mathbb E_M K\) uniformly. Define the vector \[
+V=(1,\ a+b,\ ab,\ uw,\ uw(a+b),\
+(a-1/2)w^2+(b-1/2)u^2,\
+(a-1/2)w^4+(b-1/2)u^4,\ uw(a^2+b^2)).
+\] Under every admissible product law its expectation is
+\((1,1,1/4,0,0,0,0,0)\). Let \(P=\sum_{j=0}^7 b_j V_j\). Fix
+\((b_5,b_6,b_7)=(-0.278811,-0.002480,0.059946)\) as exact decimals.
+Solve for the other five coefficients by imposing \(P=K\) at the three
+witness pairs and \(\partial_q(P-K)=0\) at \((t,1),(t,t)\). The
+determined coefficients are approximately
+\((0.83972,0.04667,0.21013,0.71274,-0.07088)\). The defining linear
+system, rather than rounded values, specifies the polynomial.
+
+\begin{lemma}[Strict contact majorant]\label{lemma:majorant}
+On the full unit square \(P\ge K\), with
+equality precisely on \(\{1,t\}^2\cup\{0,1-t\}^2\).
+\end{lemma}
+
+\begin{proof}[Verification of Lemma~\ref{lemma:majorant}] The reproducible proof uses Arb~\cite{arb}
+real-ball arithmetic at 160-bit precision. The reproduction scripts check the three contact neighborhoods and cover their complement twice, using different coordinate transforms. All
+acceptance decisions compare interval bounds. The exact root is enclosed
+by signed bisection and the two coefficient systems by nonsingular
+interval linear algebra. The contact identities are exact by their
+definitions.
+
+At \((1,1)\) use a box of radius \(0.0005\). At \((1,t)\) and \((t,t)\)
+use radii \(0.005\), with their reflected and exchanged copies. At an
+endpoint treat \(q\) and \(a=F(q)\) as independent variables bounding
+the true curve. If \(G=P-K\), \(G_q\le B\) and \(G_a\le-\eta<0\) in the
+box, then for \(0<\delta\le e\), \[
+G(1-\delta,v)-G(1,v)\ge \delta\big[-B+\eta\log(1/e)/r\big].
+\] This follows by integrating the two partials and using
+\(h(\delta)\ge\delta\log(1/e)\). The bracket has certified lower bounds
+\(0.0318\) at the double endpoint and \(0.8305\) at the mixed endpoint.
+At the mixed contact the tangential curvature along \(q=1\) exceeds
+\(0.4362\). In the interior box the diagonal Hessian entries exceed the
+absolute off-diagonal bound by more than \(0.2021\). Exact tangency and
+integration along line segments give strict positivity away from each
+contact.
+
+For the complement use \(q(t')=(t')^4/[(t')^4+(1-t')^4]\) and the same
+substitution for \(v\). This increasing map regularizes the endpoint log
+terms. Symmetry reduces the square to \(q\le v\), \(q+v\le1\), where the
+class-zero branch prevails. Subdivide into dyadic rectangles. Each is
+either contained in a certified local neighborhood, strictly positive by
+direct interval evaluation, strictly positive by its midpoint value
+minus the sum of upper derivative bounds times the corresponding half
+widths, or subdivided again. Class-branch and polynomial factors
+separate between coordinates, so their derivatives are obtained from
+one-variable factors. Terms \(t'^3\log t'\) at the endpoint are bounded
+using \(-t'\log t'\le1\), and \(4s>1\) makes all substituted first
+derivatives finite. The run accepts 45 direct, 13,143 mean-value, and
+987 local boxes, with 157 symmetry exclusions and 4,756 subdivisions.
+The maximum dyadic level is 13. Boundary points of the symmetry wedge
+follow by continuity. These tests establish the strict assertion of the
+lemma. \end{proof}
+
+Since the expectation of \(P\) is fixed, contact on the witness product
+support gives \(\mathbb E_M P=e^{-k}\). This proves the lower bound. At
+equality the support of the product posterior law must lie in one of the
+two disjoint contact grids; a Cartesian product cannot use both. The
+means fix the masses on its two levels. Gibbs equality forces
+\(dR/dM=e^kK\), and class-score equality selects the unique maximizing
+state at each of the four cells. Thus the posterior law is the stated
+witness. Conditional on the two posterior levels the original output
+refinements have their separate product distribution, since the
+likelihood ratio depends only on the levels. The finite-cardinality
+theorem also transfers the optimum to the closed region. \end{proof}
+
+The historical local continuations on and off the diagonal are subsumed
+as value statements by Theorem~\ref{theorem:envelope}. The verification package preserves the
+proofs and scripts for both continuations. The local coercivity of the
+midpoint certificate also has an additional consequence, which does not
+follow directly from the exact value formula.
+
+\subsection{Sharp total-variation stability of midpoint
+optimizers}\label{b.2-sharp-total-variation-stability-of-midpoint-optimizers}
+
+\begin{proposition}[Sharp optimizer stability]\label{prop:midpoint-stability}
+At the fair midpoint, write \(\delta=I(C;D)-\gamma(1/2)\). Every finite law is within total variation \(O(\sqrt{\delta})\) of an exact optimizer on the same output alphabets, with an absolute constant. For sufficiently small \(\delta\), rounded optimal labels decode the source with error \(O(\delta)\). The square-root exponent is sharp.
+\end{proposition}
+
+\begin{proof}
+Let \(P\) be a finite fair-bit law with \(x=y=r/2\), where \(r=\ln2\).
+Write \(\gamma\) for the certified minimum, \(\delta=z-\gamma\ge0\),
+\(M=P_C P_D\), and \(R=P_{CD}\). Let \(K\) be the class-tilted midpoint
+kernel, \(\Phi\) its certified pointwise majorant, and \(G=\Phi-K\).
+Here \(q_0=t\) in the certificate above. Set \(Z=e^{-\gamma}\),
+\(Z_K=\mathbb E_M K\), and \(Q=K\,dM/Z_K\). For each class \(a\), let
+\(K_a\) be the branch before maximizing over class, including the
+entropy tilt. The exact midpoint identities are \[
+\delta=D(R\|Q)+\mathbb E_P[\ln K-\ln K_A]+\ln(Z/Z_K),
+\qquad
+\mathbb E_M G=Z-Z_K .
+\] Indeed the expectation of \(\Phi\) equals \(Z\) by its constrained
+moments, and \(\mathbb E_P\ln K_A=0\) by posterior calibration at the
+midpoint. Each term of the decomposition is nonnegative. In particular
+\(D(R\|Q)\le\delta\), the class-selection loss is at most \(\delta\),
+and \(\mathbb E_M G\le Z(1-e^{-\delta})\le Z\delta\).
+
+Write \(S_+=\{1,q_0\}\) and \(S_-=\{0,1-q_0\}\) for the two reflected
+posterior level sets. Choose fixed pairwise disjoint small intervals
+around the four distinct levels. Choose them so that their
+same-orientation Cartesian products are within the local certified
+contact boxes. Off the union of these same-orientation products,
+compactness and strictness of the majorant give a positive lower bound
+on \(G\). Within a same-orientation contact box, the certified cusp
+inequalities and the positive edge curvature or positive interior
+Hessian give a uniform lower bound by a positive constant times the sum
+of the endpoint coordinate errors and the squared interior coordinate
+errors. In particular the mean squared distance to the contact set under
+\(M\) is \(O(\delta)\), and the probability of falling outside the
+same-orientation boxes is \(O(\delta)\).
+
+To choose a common orientation, let \(a_+,a_-\) and \(b_+,b_-\) be the
+two observers' marginal probabilities of landing in their respective
+plus and minus intervals. Product structure gives
+\(a_+b_++a_-b_-\ge1-O(\delta)\). This sum is at most \(\max(a_+,a_-)\),
+so one orientation has first marginal at least \(1-O(\delta)\). Bounding
+the same sum by the second marginal of that orientation plus the first
+marginal of the other proves that the second observer also has
+probability \(1-O(\delta)\) in the common orientation. Fix its level set
+\(S\) and let \(\hat q(C),\hat v(D)\) round each posterior to its
+nearest level in \(S\), breaking ties arbitrarily. Each marginal
+rounding error has mean square \(O(\delta)\), by the local gap estimate
+on the common-orientation boxes and their complementary mass bound.
+Since the original posterior means are \(1/2\), each rounded label law
+is \(O(\sqrt\delta)\) in total variation from the witness marginal on
+\(S\). This uses only the fixed positive spacing between the two levels.
+
+On the common-orientation boxes, the active branch is fixed and bounded
+away from zero. Treating each posterior and deficit as separate
+variables, the kernel then has bounded first derivatives on the small
+boxes. The deficit is Lipschitz near each interior level, and
+\(|F(q)-F(e)|\le C\sqrt{|q-e|}\) near endpoint \(e\in\{0,1\}\) by the
+binary entropy formula. Thus the kernel change on rounding is at most a
+constant times the sum of absolute interior errors and square roots of
+endpoint errors. Cauchy--Schwarz and the local growth bound give mean
+change \(O(\sqrt\delta)\) under \(M\). Off those boxes both kernels are
+bounded and the \(M\)-mass is \(O(\delta)\). Consequently \[
+\mathbb E_M|K(q,v)-K(\hat q,\hat v)|=O(\sqrt\delta).
+\] For sufficiently small \(\delta\), both normalization constants are
+bounded away from zero. Replacing \(K(q,v)\) by \(K(\hat q,\hat v)\) in
+\(Q\) therefore changes its total variation by \(O(\sqrt\delta)\). The
+new law is a mixture over the rounded-label table with weights
+proportional to the product of the rounded marginals times \(K\) at the
+grid point. Given labels, it uses the original marginal laws of \(C,D\)
+conditional on their rounded labels, independently. Replacing the
+rounded marginals by the exact witness marginals in the table changes
+its normalized weights by \(O(\sqrt\delta)\), since the table is fixed
+and finite. Its weights become the exact witness joint law by the
+likelihood-ratio contact identity. Denote the resulting lifted
+distribution on \((C,D)\) by \(\widetilde R\). Pinsker and the two
+replacements yield \(\operatorname{TV}(R,\widetilde R)=O(\sqrt\delta)\).
+
+At each of the common-orientation box centers, the correct class is the
+unique maximizer. The wrong-class log-score loss stays bounded below by
+a fixed positive constant throughout the corresponding sufficiently
+small box. At endpoint centers a losing branch can vanish, which only
+increases the loss by continuity from positive values. Markov's
+inequality with the class-selection term above bounds misclassification
+inside the boxes by \(O(\delta)\). For the complementary event \(B\),
+one has \(Q(B)=O(\delta)\) since \(M(B)=O(\delta)\) and \(K/Z_K\) is
+bounded. The Hellinger bound and triangle inequality on \(B\) give \[
+R(B)\le\big(\sqrt{Q(B)}+\sqrt{D(R\|Q)}\big)^2=O(\delta).
+\] Thus \(A\) differs from the deterministic witness decoder applied to
+the rounded labels with probability \(O(\delta)\).
+
+Finally, set \(\widetilde A\) to that decoder under \(\widetilde R\).
+The rounded labels remain functions of the refined outputs, and the two
+within-label refinements are independent and preserve the label's
+posterior information. The lift has exactly the fair-bit prior, midpoint
+entropies and leakage \(\gamma\). Coupling first to the rounded decoder
+under \(R\) and then replacing \(R\) by \(\widetilde R\) shows
+\(\operatorname{TV}(P,\widetilde P)=O(\sqrt\delta)\). The exact law uses
+the same auxiliary alphabets. The conclusion holds for sufficiently
+small \(\delta\), with absolute constants from the certificate; it
+extends to a bound \(\min\{1,C\sqrt\delta\}\) for all \(\delta\) by
+choosing any witness embedding when \(\delta\) is bounded away from
+zero.
+
+\subsubsection{Sharpness of the exponent}\label{sharpness-of-the-exponent}
+
+Use the plus-oriented witness and put \(t=q_0\). Split its low \(C\) row
+into two rows of equal mass with \(A\)-posteriors \(\bar t+\epsilon\)
+and \(\bar t-\epsilon\), keeping \(A=D\) on the two rows. The high row
+still has \(A=1\). Fairness requires a combined low-row mass
+\(w=1/[2(1-\bar t)]\). Choose \(\bar t\) near \(t\) so that \[
+\frac{h(\bar t+\epsilon)+h(\bar t-\epsilon)}{4(1-\bar t)}=r/2.
+\] This holds at \((\bar t,\epsilon)=(t,0)\). The partial derivative in
+\(\bar t\) there is \(-\ln t/[2(1-t)^2]>0\), and the partial derivative
+in \(\epsilon\) vanishes. Thus the implicit function theorem gives
+\(\bar t=t+O(\epsilon^2)\) and preserves \(x\) exactly. Preserve the
+complete \((A,D)\) law by changing the high row's \(D=1\) mass to offset
+the change in the total low rows' \(D=1\) mass. The required change is
+\(O(\epsilon^2)\) and the two high-row cells have strictly positive
+original probabilities. Hence \(y\) stays fixed. The low rows'
+contribution to \(H(D\mid C)\) equals \(x\) and the high row's
+contribution changes by \(O(\epsilon^2)\), giving
+\(0\le\delta=O(\epsilon^2)\).
+
+Any exact optimizer has its \(C\) posteriors in one of the two fixed
+witness grids. The two split rows have masses bounded below and their
+posteriors are at least a constant times \(\epsilon\) from every point
+of either candidate grid for sufficiently small positive \(\epsilon\).
+For any comparison law, the original marginal expectation of the
+absolute posterior difference is at most \(4\) times the total variation
+distance: add and subtract the comparison marginal times its posterior
+in each row, then bound the joint and marginal sums by their total
+variations. This argument permits assigning an arbitrary witness-grid
+posterior to a comparison row of zero mass. Therefore the distance from
+the split experiment to every exact optimizer is at least a constant
+times \(\epsilon\). Together with \(\delta=O(\epsilon^2)\) and the upper
+stability bound, this proves that exponent \(1/2\) is sharp.
+\end{proof}
+
+\section{Several
+observers}\label{appendix-c.-several-observers}
+
+\subsection{Efficient independent splits among several
+observers}\label{c.1-efficient-independent-splits-among-several-observers}
+
+Fix a finite law \(p_a>0\) on \(n\) states and a finite number \(m\ge2\)
+of observers. Set \(\mathrm{TC}(C)=\sum_i H(C_i)-H(C_1,\dots,C_m)\), and
+use conditional total correlation analogously. The exact identity \[
+H(A)-\sum_i I(A;C_i)+\mathrm{TC}(C)
+=H(A|C_1,\dots,C_m)+\mathrm{TC}(C|A)
+\] follows by expanding entropies. Thus independent observers exhaust
+\(H(A)\) exactly when they recover \(A\) and are jointly conditionally
+independent given \(A\). Their state fibers tile their product support
+by boxes. Conversely any such product-measure tiling, with box masses
+\(p_a\), realizes an efficient split. Pairwise independence is
+insufficient for \(m\ge3\); two fair bits and their XOR are pairwise
+independent, with positive total correlation.
+
+For box \(a\), let \(w_{ia}\) be the marginal measure of its projection
+on coordinate \(i\) and \(t_{ia}=p_a/w_{ia}\). The latter is the measure
+of its complementary projection. A value of observer \(i\) has type
+\(R\), the labels of the boxes whose \(i\)th projections contain that
+value. Giving each positive type its mass \(b_R\) yields \[
+\sum_{a\in R}t_{ia}=1,\qquad \sum_{R\ni a} b_R=w_{ia}.
+\] For each fixed type family, \(t_i\) uniquely maximizes
+\(\sum p_a\log t_{ia}\) over positive vectors satisfying the type
+equations. Indeed its gradient has entries \(p_a/t_{ia}=w_{ia}\), a
+linear combination of the constraint normals, and the objective is
+strictly concave. Consequently \(H(A|C_i)=-\sum p_a\log t_{ia}\) takes
+only finitely many values for fixed \(p\) and \(i\). The whole efficient
+one-copy split vector has finitely many possibilities. The feasibility
+criterion uses \(m\) type families, with exactly one common label for
+every tuple of positive types and \(p_a=\prod_i w_{ia}\).
+
+These are also the only efficient vectors in the closed one-copy region.
+To see this, repeatedly reweight the rows of each observer while
+retaining the conditional joint law of the state and the other
+observers. Preserve the \(n\) prior and normalization constraints and
+impose \(m\) affine entropy upper bounds, using the old posterior
+log-loss predictor for each of the other observers. The total
+correlation is concave in the weights: it equals
+\(\sum_{j\ne i}H(C_j)-H(C_{-i}|C_i)\). Its minimum can occur at a vertex
+with at most \(n+m\) positive weights. Local resets restore the entropy
+coordinates and preserve the bounds by data processing. Compactness now
+gives the closure result for zero total correlation.
+
+Assigning disjoint blocks of independent source symbols to the observers
+attains every nonnegative information vector with sum \(H(A)\) in
+normalized closure. Thus this stabilized efficient simplex has only
+finitely many one-copy contacts. All statements use full joint
+independence; at a constant source the simplex is a point.
+
+\subsection{Rare states and total
+correlation}\label{c.2-rare-states-and-total-correlation}
+
+Let \(A\) be Bernoulli with parameter \(p\downarrow0\). Here the fractions denote information gains, whereas Section~\ref{the-rare-source-cost} uses conditional-entropy shares. Impose
+\(I(A;C_i)=\theta_i h(p)\) for fixed \(\theta_i>0\) summing to one.
+Write \(g_m(p)\) for the infimum of total correlation. For any nonempty
+proper subset \(S\) put \(\theta(S)=\sum_{i\in S}\theta_i\). Then \[
+\min\left\{e^{-1},\max_S h(\theta(S))\right\}
+\ \le\ \liminf_{p\to0}g_m(p)/p
+\ \le\ \limsup_{p\to0}g_m(p)/p\ \le\ e^{-1}.
+\] In particular \(g_m(p)\sim p/e\) for equal shares: a subset of
+\(\lfloor m/2\rfloor\) observers has share in \([1/3,1/2]\).
+
+\textbf{Construction.} Let \(t_i h(p/t_i)=(1-\theta_i)h(p)\) and \(M\)
+be the product of the Bernoulli laws with parameters \(t_i\). Then
+\(t_i\sim e^{-\theta_i}p^{\theta_i}\), so \(v=\prod_i t_i\sim p/e\).
+Modify the joint table by the signed measure \[
+R=M+(p-v)\bigotimes_{i=1}^m(\delta_1-\delta_0).
+\] Its proper marginals are preserved; all cells except the all-one cell
+have mass much greater than \(p\) for small \(p\), and the all-one cell
+receives mass \(p\). Let \(A\) indicate that cell. The individual
+entropy constraints hold exactly. The all-one KL contribution is
+\(p\log(p/v)=p+o(p)\). First-order expansion at the finitely many
+remaining cells gives the sum \(-(p-v)+o(p)\), so the total correlation
+is \(p/e+o(p)\).
+
+\textbf{Lower bound.} Use the likelihood and posterior-scale notation of
+the two-observer analysis in Sections~\ref{the-rare-source-cost}--\ref{asymptotically-optimal-rare-source-experiments}, with \(P_1\) the law given
+\(A=1\), \(q_i=P(A=1|C_i)\), \(w=P(A=1|C_1,\ldots,C_m)\), and
+\(j=dP_1/d(\bigotimes_i P_{C_i|1})\). If total correlation is \(O(p)\),
+the inefficient part of the entropy split equals
+\(H(A|C_1,\dots,C_m)+\mathrm{TC}(C|A)\), so \(J=\mathbb E_1\log j\) and
+\(\mathbb E_1[-\log w]\) are bounded. With \(\ell=dR/dM\) the likelihood
+identity is \(\ell=(\prod_i q_i)j/(p^{m-1}w)\). The same nonnegative
+function \(\Phi(t)=t-1+e^{-t}\) gives
+\(\mathrm{TC}(C)/p\ge\mathbb E_1\Phi(\log\ell)\).
+
+Set \(X_{i,p}=\log(q_i/p)/\log(1/p)\). The calibration-tail and
+likelihood estimates in the two-observer proof give, along a
+subsequence, nonnegative limiting scales \(X_i\) with \(\sum_i X_i=1\)
+and \(\mathbb E X_i=\theta_i\). Put \(\eta=\sum_i P(X_i=1)\). Taking
+rare expectations in the likelihood identity and using
+\(\liminf \mathbb E_1\psi(q_i)\ge1-P(X_i=1)\) yields \[
+\liminf\mathbb E_1\log\ell\ge 1+\liminf J-\eta.
+\] Group the observers into \(S\) and its complement. The limiting sums
+\(X_S\) and \(1-X_S\) are complementary. Put \(a=P(X_S=1)\),
+\(b=P(X_S=0)\). Then \(\eta\le a+b\), and quantizing the two group sums
+at continuity points gives \(\liminf J\ge H_3(a,b,1-a-b)\). If
+\(a+b\le1/2\), this is at least \(h(a+b)\ge a+b\), so Jensen applied to
+\(\Phi\) gives the lower constant \(1/e\). Otherwise \(a,b,1-a-b\) are
+each at most \(\max(\theta(S),1-\theta(S))\), giving
+\(\liminf J\ge h(\theta(S))\) by majorization. Since
+\(\mathrm{TC}(C)/p\ge J\), maximizing the resulting bound over \(S\)
+proves the assertion. The constant for arbitrary unbalanced shares when
+\(m>2\) remains unresolved.
+
+\section{Refined costs for the rare-source
+witnesses}\label{appendix-d.-refined-costs-for-the-rare-source-witnesses}
+
+Let \(Z_{\mathrm{OR}}(p,\theta)\) denote the cost of the exact-split OR
+construction for a Bernoulli source of parameter \(p\). All logarithms
+are natural. Write \(L=\log(1/p)\). The following are estimates for this
+particular construction and therefore give upper bounds on the
+unrestricted infimum \(\gamma_\theta(p)\).
+
+\subsection{Moving endpoint
+splits}\label{d.1-moving-endpoint-splits}
+
+Suppose \(p\downarrow0\) and \(\theta\downarrow0\), and set
+\(s=\log(1/\theta)\). With no restriction on the relative rates, \begin{equation}\label{eq:or-endpoint}
+Z_{\mathrm{OR}}(p,\theta)\sim p\,\theta\frac{Ls}{L+s}.
+\end{equation} Observer symmetry gives the result near \(\theta=1\) with \(\theta\)
+replaced by \(1-\theta\). In particular for every fixed \(\kappa>0\), \begin{equation}\label{eq:or-power-path}
+\limsup_{p\downarrow0}\frac{\gamma_{p^\kappa}(p)}{p h(p^\kappa)}
+\le \frac{1}{1+\kappa},
+\end{equation} and the ratio tends to zero along paths for which
+\(\log(1/\theta)/\log(1/p)\to\infty\). This disproves uniform relative
+convergence to the fixed-split asymptotic on \((0,1)\).
+
+Let \(K(v)=h(pv)-p h(v)\), and choose rare flag rates \(f,g\) by
+\(K(f)=(1-\theta)h(p)\), \(K(g)=\theta h(p)\). Strict convexity and the
+endpoint values imply \(f\ge1-\theta\), \(g\ge\theta\). Since \[
+K'(v)/p=L+\log(1-pv)-\log(1-v)\ge L,
+\] we have \(1\le g/\theta\le h(p)/(pL)=1+O(1/L)\). Write \(u=1-f\), so
+\(0<u\le\theta\). The marginal probability that the first flag fails is
+\(B=1-p+pu\). Its rare posterior on failure is \(pu/B\), and its rare
+posterior on success is one. Hence the exact entropy constraint gives \[
+u[L+\log(1/u)+\log B+\psi(pu/B)]=\theta[L+\psi(p)],
+\qquad \psi(v)=-(1-v)\log(1-v)/v.
+\] Here \(\log B=O(p)\) and \(\psi(pu/B)=1+O(p)\). Setting
+\(u=\theta v\) with \(0<v\le1\) and using \(v\log(1/v)\le1/e\) yields
+\(v(L+s)=L+O(1)\), uniformly in the path. Consequently the rare
+overlap \(\sigma=f+g-1=g-u\) satisfies \begin{equation}\label{eq:or-overlap}
+\sigma/\theta=\frac{s}{L+s}+O(1/L)\sim\frac{s}{L+s}.
+\end{equation} The last relative error tends to zero because
+\((L+s)/(Ls)=1/s+1/L\to0\). In particular for \(\theta=p^\kappa\),
+\(u\sim\theta/(1+\kappa)\) and \(\sigma\sim\kappa\theta/(1+\kappa)\).
+
+The actual table in cell order \(11,10,01,00\) is \[
+(p\sigma,\ p(f-\sigma),\ p(g-\sigma),\ 1-p).
+\] The product table has marginals \(pf,pg\). By \eqref{eq:or-overlap},
+\(\sigma/(fg)\sim s/(L+s)\). As \(s\to\infty\), the logarithm of this
+ratio has absolute value \(O(\log L)\). Thus the joint success
+contribution to \(Z_{\mathrm{OR}}/p\) is \[
+\sigma\log\frac{\sigma}{pfg}=\sigma L(1+o(1)).
+\] The normalized off-diagonal terms have magnitudes at most
+\(\sigma+O(pfg)\) each. For example, write the first as \[
+(f-\sigma)\log(1-\sigma/f)-(f-\sigma)\log(1-pg)
+\] and use \(-x\log x\le1-x\) for the first term with \(x=1-\sigma/f\).
+The failure term, divided by \(p\), has magnitude \(O(\sigma+pfg)\)
+because its actual and product masses differ by \(p\sigma-p^2fg\) and
+both tend to one. Equation \eqref{eq:or-overlap} implies \(pfg=o(\sigma)\). Hence the
+three residual terms are \(o(\sigma L)\), proving \eqref{eq:or-endpoint}. Finally
+\(h(\theta)\sim\theta s\); dividing \eqref{eq:or-endpoint} by \(p h(\theta)\) gives a
+ratio asymptotic to \(L/(L+s)\). Nonnegativity of the unrestricted cost
+proves the ratio-zero assertion on the indicated paths.
+
+\subsection{Next term on compact interior
+splits}\label{d.2-next-term-on-compact-interior-splits}
+
+For \(\theta\) in a fixed compact subset of \((0,1)\), put
+\(a=1-\theta\), \(b=\theta\), and \(H=h(\theta)\). Then uniformly on
+that subset, \begin{equation}\label{eq:or-expansion}
+\begin{aligned}
+\frac{Z_{\mathrm{OR}}(p,\theta)}p
+={}& H-H\frac{\log L}{L}\\
+&+\frac{-a(\log a)^2-b(\log b)^2+H\,[\log(H/(ab))-1]}{L}
++O\!\left(\frac{\log L}{L^2}\right).
+\end{aligned}
+\end{equation}
+To verify the expansion, write
+\(K(t)/p=tL+c(t)+O(p)\), where
+\(c(t)=t+(1-t)\log(1-t)\) and \(c'(t)=-\log(1-t)\).
+The root equation for \(f\), with \(a=1-\theta\), first gives
+\(f=a+O(L^{-1})\). If \(u=f-a\), it then gives
+\[
+ (L+c'(a))u=-b\log b+O(u^2+p).
+\]
+The derivative bounds are uniform on the compact split interval. Expanding
+the reciprocal of \(L+c'(a)\) and interchanging \(a,b\) for the other root yields
+\begin{align*}
+ f&=a-\frac{b\log b}{L}-\frac{b(\log b)^2}{L^2}+O(L^{-3}),\\
+ g&=b-\frac{a\log a}{L}-\frac{a(\log a)^2}{L^2}+O(L^{-3}).
+\end{align*}
+Each off-diagonal mass differs from its product mass by
+\(p^2fg-p\sigma\). Its product mass is bounded below by a positive constant
+times \(p\), uniformly on the compact interval. The failure cell has the
+opposite excess and product mass tending to one. The elementary expansion
+\((Q+\Delta)\log(1+\Delta/Q)=\Delta+O(\Delta^2/Q)\)
+therefore gives the following contributions.
+The normalized sum of the two off-diagonal terms is
+\(-2\sigma+O(\sigma^2+p)\), and the normalized failure term is
+\(\sigma+O(p)\), by Taylor expansion around their product masses. Adding
+the exact success term gives \[
+\frac{Z_{\mathrm{OR}}}p=L\sigma+\sigma[\log\sigma-\log(fg)-1]+O(\sigma^2+p).
+\] Substitute the two root expansions to obtain \eqref{eq:or-expansion}. In particular for
+fixed \(\theta\) with \(h(\theta)\le1/e\), the difference
+\(h(\theta)-\gamma_\theta(p)/p\) is at least
+\(h(\theta)(\log L)/L-O(1/L)\). Any sharper additive lower error in this
+branch must accommodate a term of that order.
+
+\section{The doubly concentrated binary
+corner}\label{appendix-e.-the-doubly-concentrated-binary-corner}
+
+Let the state \(A\) be binary with fixed positive probabilities and put
+\(m=\max_aP(A=a)\), \(r=1-m\). All logarithms are natural. Write
+\(x=H(A\mid C)\), \(y=H(A\mid D)\), and let
+
+\[
+\Gamma=H(A\mid C,D)+I(C;D\mid A)=I(C;D)-H(A)+x+y.
+\]
+
+For each positive pair \(x,y\) tending to zero, with arbitrary relative
+rates, the lower envelope of \(\Gamma\) satisfies
+
+\[
+\Gamma_{\min}(x,y)\sim\frac{h^{-1}(x)h^{-1}(y)}{m}.
+\]
+
+Here \(h^{-1}\) is the inverse of binary entropy on \([0,1/2]\). In
+particular, the doubly concentrated positive branch of the fair-bit
+conjecture has the sharp leading coefficient \(2\) in the two
+inverse-entropy coordinates.
+
+\subsection{Lower bound}\label{e.1-lower-bound}
+
+For any feasible law \(P\), put \(Q(a,c,d)=P(a,c)P(a,d)/P(a)\) and
+\(M(c,d)=\max_a Q(a,c,d)\). If \(S=\sum_{c,d}M(c,d)\), then
+
+\[
+\begin{aligned}
+\Gamma &=D(P\Vert Q)+H_P(A\mid C,D)\\
+&=\mathbb E_P\log\frac{P(C,D)}{Q(A,C,D)}\\
+&\ge D(P_{CD}\Vert M/S)-\log S\ge-\log S.
+\end{aligned}
+\]
+
+The overlap between the two classes of \(Q\) gives
+
+\[
+1-S=\sum_{c,d}\min_a Q(a,c,d)
+\ge \frac{1}{m}\left(\sum_c\min_aP(a,c)\right)
+                    \left(\sum_d\min_aP(a,d)\right).
+\]
+
+Each marginal sum is its observer's Bayes error. Jensen's inequality
+gives the lower bounds \(h^{-1}(x)\) and \(h^{-1}(y)\) on those errors.
+Thus for every binary law
+
+\[
+\Gamma\ge -\log\left(1-\frac{h^{-1}(x)h^{-1}(y)}m\right).
+\]
+
+\subsection{Matching
+construction}\label{e.2-matching-construction}
+
+For \(x,y\) sufficiently small, choose \(s,t>0\) such that
+
+\[
+x=(r+s)h\left(\frac r{r+s}\right),\qquad
+y=(r+t)h\left(\frac r{r+t}\right).
+\]
+
+Use the table
+
+\[
+\begin{pmatrix}r&s\\ t&m-s-t\end{pmatrix}
+\]
+
+and identify the minority class exactly with the upper-left cell. The
+two entropies are \(x,y\) by construction. The conditional mutual
+information of the majority-class table, weighted by its probability
+\(m\), equals
+
+\[
+\Gamma=\int_0^s\!\int_0^t\frac{du\,dv}{m-u-v}.
+\]
+
+To verify the identity, write \(G(u)=u\log u\). The majority-class
+contribution is
+\[
+ G(m-s-t)-G(m-s)-G(m-t)+G(m).
+\]
+Its mixed derivative is \(G''(m-s-t)=1/(m-s-t)\), and it is zero on
+both zero-offset axes. For \(s+t<m\) the integral is bounded below by
+\(st/m\) and above by \(st/(m-s-t)\). This proves the asymptotic
+uniformly in the relative rates of the offsets for each fixed prior.
+
+The entropy map \(s\mapsto(r+s)h(r/(r+s))\) has derivative
+\(\log((r+s)/s)>0\) on the positive half-line and is zero at zero.
+It is \(s\log(1/s)+O_r(s)\) as \(s\downarrow0\).
+For any fixed \(0<\varepsilon<1\),
+\[
+ \frac{h((1\pm\varepsilon)s)}{(r+s)h(r/(r+s))}
+   \longrightarrow 1\pm\varepsilon .
+\]
+Strict increase of \(h\) below \(1/2\) sandwiches \(h^{-1}(x)/s\)
+between \(1-\varepsilon\) and \(1+\varepsilon\) for small \(s\).
+The same argument applies to \(t\) and \(y\) independently, so it places
+no restriction on their relative rates. The table is feasible as
+\(s+t\to0\). If one entropy is zero, one observer reveals \(A\);
+conditional independence given \(A\) attains zero excess and agrees
+with the vanishing bound. The positive-pair ratio is not used on an
+axis. Together with the lower bound this proves the claimed
+equivalence for each fixed nondegenerate prior.
+
+\section*{Attribution and disclosure}
+
+Csirmaz and Csirmaz proposed the fair-bit formula, supplied the boundary
+construction and determined the stabilized lower envelope in that
+setting \cite{cc}. Their qualitative strict-stabilization conjecture also
+follows from He, Sandomirskiy and Tamuz, as explained in Section~\ref{stabilization-and-conjecture-3}. The
+same authors developed the ordered-posterior construction and formulated
+approximate horizontal privacy by penalizing cross-signal mutual
+information \cite{hst}. The two-observer graph-entropy programs use
+classical entropy splitting for complementary graphs \cite{entropy,graphs}. The
+fixed-source separation studied here concerns a different question from
+stability of a constrained universal entropy inequality \cite{matveev}. The
+sharp rare-prior cost and the classification of the limiting posterior
+exponents concern two variable experiments at prescribed Shannon entropy
+levels. The prior-work search located related formulations and did not
+establish historical priority.
+
+Artificial intelligence tools were used throughout the research, verification, and preparation of this manuscript.
+
+
+\begin{thebibliography}{99}
+\bibitem{cc} L. Csirmaz and E. P. Csirmaz,
+On the structure and geometry of the Ingleton region for pairs of random variables,
+arXiv:2612.04559v1, 2026.
+\bibitem{hst} K. He, F. Sandomirskiy, and O. Tamuz,
+Private private information, \emph{J. Political Econ.} \textbf{134} (2026), 1561--1606.
+\href{https://doi.org/10.1086/739833}{DOI:10.1086/739833}.
+\bibitem{entropy} I. Csiszár, J. Körner, L. Lovász, K. Marton, and G. Simonyi,
+Entropy splitting for antiblocking corners and perfect graphs,
+\emph{Combinatorica} \textbf{10} (1990), 27--40.
+\href{https://doi.org/10.1007/BF02122693}{DOI:10.1007/BF02122693}.
+\bibitem{graphs} J. Körner, G. Simonyi, and Z. Tuza,
+Perfect couples of graphs, \emph{Combinatorica} \textbf{12} (1992), 179--192.
+\href{https://doi.org/10.1007/BF01204721}{DOI:10.1007/BF01204721}.
+\bibitem{arb} F. Johansson,
+Arb: efficient arbitrary-precision midpoint-radius interval arithmetic,
+\emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+\href{https://doi.org/10.1109/TC.2017.2690633}{DOI:10.1109/TC.2017.2690633}.
+\bibitem{matveev} R. Matveev and A. Romashchenko,
+Structural properties of entropic vectors and stability of the Ingleton inequality,
+arXiv:2512.02767.
+\href{https://doi.org/10.1007/s41884-026-00213-7}{DOI:10.1007/s41884-026-00213-7}.
+\end{thebibliography}
+\end{document}

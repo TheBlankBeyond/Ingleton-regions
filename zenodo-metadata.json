@@ -1,0 +1,22 @@
+{
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "title": "Sharp Information Tradeoffs and Stabilization in Ingleton Regions",
+  "description": "<p>We study the minimum mutual information between two experiments at prescribed conditional entropies of a common source. For a fair bit we determine the entire closed one-copy lower envelope, proving the formula in Conjecture 2 of Csirmaz and Csirmaz. Binary outputs suffice at every entropy pair. We classify all finite optimizers in the interior positive branch and show that informative pairs in the strict zero plateau require five joint atoms. For every nonconstant finite source paired with a bijective image, normalized independent blocks strictly enlarge the one-copy region. The one-copy contact with the efficient independent segment is a finite set described by complementary graph entropies. Among binary priors, the true midpoint cost is uniquely largest at fairness, both in nats and as a fraction of the source entropy. For rare-state probability p and entropy split θ, 1−θ, the cost divided by p converges uniformly to min{h(θ), 1/e}, with additive error O((log L)/√L), whose order is not claimed to be sharp, for L = log(1/p). We characterize the limiting rare-state posterior exponents of first-order optimal experiments in both regimes and at their transition points.</p>",
+  "creators": [
+    {
+      "name": "The Blank Beyond"
+    }
+  ],
+  "keywords": [
+    "Ingleton regions",
+    "mutual information",
+    "conditional entropy",
+    "stabilization",
+    "rare sources",
+    "information theory"
+  ],
+  "license": "cc-by-4.0",
+  "notes": "Suggested citation: The Blank Beyond. Sharp Information Tradeoffs and Stabilization in Ingleton Regions. Version 1.0.0, preprint. Original reproduction code is MIT licensed."
+}
