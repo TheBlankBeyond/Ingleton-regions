@@ -4,7 +4,10 @@ type: article
 title: "Sharp Information Tradeoffs and Stabilization in Ingleton Regions"
 authors:
   - name: "The Blank Beyond"
-version: "1.0.0"
+version: "1.0.1"
+date-released: "2026-12-08"
+url: "https://github.com/TheBlankBeyond/Ingleton-regions/releases/tag/v1.0.1"
+doi: "10.5281/zenodo.24974125"
 license: CC-BY-4.0
 keywords:
   - Ingleton regions

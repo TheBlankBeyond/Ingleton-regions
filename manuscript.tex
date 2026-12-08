@@ -27,22 +27,21 @@
 \begin{document}
 \begin{abstract}
 We study the minimum mutual information between two experiments at
-prescribed conditional entropies of a common source. For a fair bit we
-determine the entire closed one-copy lower envelope, proving the formula
-in Conjecture 2 of Csirmaz and Csirmaz. Binary outputs suffice at every
-entropy pair. We classify all finite optimizers in the interior positive
-branch and show that informative pairs in the strict zero plateau
-require five joint atoms. For every nonconstant finite source paired
-with a bijective image, normalized independent blocks strictly enlarge
-the one-copy region. The one-copy contact with the efficient independent
-segment is a finite set described by complementary graph entropies.
-Among binary priors, the true midpoint cost is uniquely largest at
-fairness, both in nats and as a fraction of the source entropy. For
-rare-state probability \(p\) and entropy split \(\theta,1-\theta\), the
-cost divided by \(p\) converges uniformly to \(\min\{h(\theta),1/e\}\),
-with additive error \(O((\log L)/\sqrt L)\), whose order is not claimed to be sharp, for \(L=\log(1/p)\). We
-characterize the limiting rare-state posterior exponents of first-order
-optimal experiments in both regimes and at their transition points.
+prescribed conditional entropies of a common source. For every finite
+source paired with a bijective image, we characterize the efficient
+independent one-copy entropy splits by complementary graph entropies.
+For binary sources, the midpoint cost is uniquely largest at the fair
+prior, both in nats and after normalization by the source entropy.
+For rare-state probability \(p\) and entropy split \(\theta,1-\theta\),
+the cost divided by \(p\) converges uniformly to
+\(\min\{h(\theta),1/e\}\), with additive error
+\(O((\log L)/\sqrt L)\) for \(L=\log(1/p)\). We classify the limiting
+posterior exponents of first-order optimal experiments in both regimes
+and at their transitions. We give an alternative analytical proof of
+the exact fair-bit envelope conjectured by Csirmaz and Csirmaz and
+previously proved by Phal and Gemini. We show that five joint atoms are
+necessary on the informative strict zero plateau and establish
+quantitative stability at the fair midpoint.
 \end{abstract}
 \maketitle
 
@@ -59,6 +58,16 @@ independent one-copy splits from a full segment available by block
 normalization. Varying a binary prior then leads to two different
 questions: which prior makes the midpoint most costly, and how rapidly
 the cost vanishes when one state becomes rare?
+
+Phal and Gemini \cite{phal-gemini} gave an earlier proof of the fair-bit
+lower-envelope formula in Conjecture~2 of Csirmaz and Csirmaz. Their results
+include binary attainment, closedness of the fair-bit region, and uniqueness
+of reduced minimizers on the strict positive branch. We give a separate
+analytical proof via fixed-observer reduction and a Hessian index for
+staircase tables. We state explicitly the lift from reduced minimizers to all
+local refinements and prove the sharp minimum joint support throughout the
+square, including the necessity of five atoms on the informative strict zero
+plateau.
 
 Let \(A\) be fair on \(\{0,1\}\) and \(B=1-A\). The coordinates of
 Section~7 of Csirmaz and Csirmaz \cite{cc} are \(x=I(A;B|C)=H(A|C)\),
@@ -102,13 +111,16 @@ Thus the conditional entropies are \(f(\beta),f(\alpha)\). For
 the product table. At equality the two formulas agree. This construction
 gives the upper bound on the entire square, including all edges.
 
-The authors state both a formula and a four-atom attainment assertion.
+Csirmaz and Csirmaz state both a formula and a four-atom attainment assertion.
 Their derivation obtains the strict zero plateau by coordinatewise
 monotonicity from the independence frontier. Theorem~\ref{theorem:envelope} proves their
 formula on the full square. At most four joint atoms suffice on its
 positive surface and independence frontier. In the interior of the
 strict plateau the exact support requirement differs, as proved in
 Section~\ref{completion-extremizers-and-atom-counts}.
+The same five-atom witness appears in \cite[Lemma~3.1]{phal-gemini}. The
+support result in Section~\ref{completion-extremizers-and-atom-counts} proves
+that five atoms are necessary there.
 
 The lower bound has two parts. On the independence face we use the
 conjugate-posterior rearrangement familiar from private information
@@ -119,6 +131,14 @@ marginal masses and posterior levels and compute its index from the
 curvature of a polygonal arc. A fair-prior reflection supplies an extra
 direction on the smallest nonbinary rectangle. This proof of the
 envelope is analytical throughout.
+
+Phal and Gemini also prove a stabilization dichotomy for mutually
+deterministic sources and identify the stabilized polyhedron
+\cite[Theorem~1.7]{phal-gemini}. We characterize every efficient independent
+one-copy split in the closed region using complementary graph entropies. For
+binary priors we compare the true midpoint cost across priors, then determine
+the uniform rare-source cost and the limiting posterior laws of optimal
+experiments.
 
 \begin{figure}
 \centering
@@ -2315,8 +2335,21 @@ equivalence for each fixed nondegenerate prior.
 Csirmaz and Csirmaz proposed the fair-bit formula, supplied the boundary
 construction and determined the stabilized lower envelope in that
 setting \cite{cc}. Their qualitative strict-stabilization conjecture also
-follows from He, Sandomirskiy and Tamuz, as explained in Section~\ref{stabilization-and-conjecture-3}. The
-same authors developed the ordered-posterior construction and formulated
+follows from He, Sandomirskiy and Tamuz, as explained in Section~\ref{stabilization-and-conjecture-3}.
+The \href{https://arxiv.org/abs/2612.04559v2}{second version} of the
+Csirmaz and Csirmaz preprint retains both conjectures.
+
+The publicly available manuscript of Phal and Gemini \cite{phal-gemini} also
+proves the exact fair-bit envelope, finite attainment, reduced rigidity, and
+strict fair-bit stabilization, and gives the mutually deterministic
+stabilization dichotomy. Their exact envelope gives the same fair midpoint
+value. Their proof uses a penalized variational problem, rank reduction and a
+Stolarsky-type contraction. Our proof uses a fixed-observer reduction and the
+index of a lifted Hessian. Their rectangle argument excludes a range of
+efficient one-copy splits, while the graph-entropy description in
+Theorem~\ref{theorem:stabilization} specifies all contacts at a fixed prior.
+
+He, Sandomirskiy and Tamuz developed the ordered-posterior construction and formulated
 approximate horizontal privacy by penalizing cross-signal mutual
 information \cite{hst}. The two-observer graph-entropy programs use
 classical entropy splitting for complementary graphs \cite{entropy,graphs}. The
@@ -2334,6 +2367,13 @@ Artificial intelligence tools were used throughout the research, verification, a
 \bibitem{cc} L. Csirmaz and E. P. Csirmaz,
 On the structure and geometry of the Ingleton region for pairs of random variables,
 arXiv:2612.04559v1, 2026.
+\bibitem{phal-gemini}
+S. M. Phal and Gemini (Google DeepMind),
+\emph{Exact Lower Envelope, Four-Atom Rigidity, and Non-Stabilization of the
+Ingleton Region for Symmetric Binary Erasure Pairs},
+manuscript and Lean~4 formalization, GitHub, 2026.
+\href{https://github.com/shubhamphal/arxiv-2612-04559/blob/7c39aa7fd112d663b42fdc85541b76bbb2cccb9e/paper/arxiv_2612_04559.pdf}
+{Manuscript at commit \texttt{7c39aa7}}.
 \bibitem{hst} K. He, F. Sandomirskiy, and O. Tamuz,
 Private private information, \emph{J. Political Econ.} \textbf{134} (2026), 1561--1606.
 \href{https://doi.org/10.1086/739833}{DOI:10.1086/739833}.

@@ -1,9 +1,9 @@
 {
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "Sharp Information Tradeoffs and Stabilization in Ingleton Regions",
-  "description": "<p>We study the minimum mutual information between two experiments at prescribed conditional entropies of a common source. For a fair bit we determine the entire closed one-copy lower envelope, proving the formula in Conjecture 2 of Csirmaz and Csirmaz. Binary outputs suffice at every entropy pair. We classify all finite optimizers in the interior positive branch and show that informative pairs in the strict zero plateau require five joint atoms. For every nonconstant finite source paired with a bijective image, normalized independent blocks strictly enlarge the one-copy region. The one-copy contact with the efficient independent segment is a finite set described by complementary graph entropies. Among binary priors, the true midpoint cost is uniquely largest at fairness, both in nats and as a fraction of the source entropy. For rare-state probability p and entropy split θ, 1−θ, the cost divided by p converges uniformly to min{h(θ), 1/e}, with additive error O((log L)/√L), whose order is not claimed to be sharp, for L = log(1/p). We characterize the limiting rare-state posterior exponents of first-order optimal experiments in both regimes and at their transition points.</p>",
+  "description": "<p>We study the minimum mutual information between two experiments at prescribed conditional entropies of a common source. For every finite source paired with a bijective image, we characterize the efficient independent one-copy entropy splits by complementary graph entropies. For binary sources, the midpoint cost is uniquely largest at the fair prior, both in nats and after normalization by the source entropy. For rare-state probability \\(p\\) and entropy split \\(\\theta,1-\\theta\\), the cost divided by \\(p\\) converges uniformly to \\(\\min\\{h(\\theta),1/e\\}\\), with additive error \\(O((\\log L)/\\sqrt L)\\) for \\(L=\\log(1/p)\\). We classify the limiting posterior exponents of first-order optimal experiments in both regimes and at their transitions. We give an alternative analytical proof of the exact fair-bit envelope conjectured by Csirmaz and Csirmaz and previously proved by Phal and Gemini. We show that five joint atoms are necessary on the informative strict zero plateau and establish quantitative stability at the fair midpoint.</p><p>Attribution and positioning revision. This version credits Phal and Gemini for the earlier fair-bit envelope, binary attainment, reduced optimizer rigidity, and mutually deterministic stabilization dichotomy. It clarifies the role of this paper's alternative proof and the scope of the additional results. The mathematical statements and proofs are unchanged. The previous version is preserved at DOI <a href=\"https://doi.org/10.5281/zenodo.24960327\">10.5281/zenodo.24960327</a>. <a href=\"https://github.com/shubhamphal/arxiv-2612-04559/blob/7c39aa7fd112d663b42fdc85541b76bbb2cccb9e/paper/arxiv_2612_04559.pdf\">Pinned Phal–Gemini manuscript</a>.</p>",
   "creators": [
     {
       "name": "The Blank Beyond"
@@ -18,5 +18,5 @@
     "information theory"
   ],
   "license": "cc-by-4.0",
-  "notes": "Suggested citation: The Blank Beyond. Sharp Information Tradeoffs and Stabilization in Ingleton Regions. Version 1.0.0, preprint. Original reproduction code is MIT licensed."
+  "notes": "Suggested citation: The Blank Beyond. Sharp Information Tradeoffs and Stabilization in Ingleton Regions. Version 1.0.1, preprint. Original reproduction code is MIT licensed."
 }
